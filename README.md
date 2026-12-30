@@ -62,8 +62,8 @@ Python, Streamlit, SQLite, Supabase (PostgreSQL), Google Gemini, scikit-learn, P
 Requirements: Python 3.10 to 3.12.
 
 ```bash
-git clone https://github.com/shurayani/FYP2.git
-cd FYP2
+git clone https://github.com/shurayani/IPECS.git
+cd IPECS
 ```
 
 Then run **one** of these:
