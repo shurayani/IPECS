@@ -255,6 +255,26 @@ def main():
     cm = pd.DataFrame(confusion_matrix(y_true, y_pred, labels=labels), index=[f"real: {l}" for l in labels],
                       columns=[f"Gemini: {l}" for l in labels]) if y_true else pd.DataFrame()
 
+    # ---- Table 1: the three ways of choosing an item's category, on the same found items
+    # Gemini only | Naive Bayes only (item model on Gemini's item name) | Combined = what IPECS does
+    # (src/item_classifier.classify_items: a confident model overrides Gemini). Personal memory is NOT used here.
+    methods = []
+    if len(found):
+        from sklearn.metrics import f1_score
+        from src import item_classifier
+        g_names = list(found["Gemini item"].fillna(""))
+        g_cats = [None if c in (None, "UNKNOWN") or (isinstance(c, float)) else c for c in found["Gemini category"]]
+        nb = [(item_classifier.predict(n, CATEGORIES)[0] or "UNKNOWN") for n in g_names]
+        comb_items = [{"name": n, "amount": 1.0, "category": c} for n, c in zip(g_names, g_cats)]
+        comb = [it.get("category") or "UNKNOWN" for it in item_classifier.classify_items(comb_items, CATEGORIES)]
+        for label, pred in (("Gemini only", y_pred), ("Naive Bayes only", nb), ("Combined (IPECS)", comb)):
+            methods.append((label, sum(a == b for a, b in zip(y_true, pred)) / len(y_true),
+                            f1_score(y_true, pred, average="weighted", zero_division=0)))
+    from utils.config import GEMINI_MODEL
+    summary += [("--- Table 1: item category, " + f"{len(y_true)} found items ---", "")] + \
+               [(f"{m} accuracy / weighted F1", f"{a:.3f} / {f:.3f}") for m, a, f in methods] + \
+               [("Gemini model (GEMINI_MODEL)", GEMINI_MODEL), ("Run on", datetime.now().strftime("%Y-%m-%d %H:%M"))]
+
     xlsx = out / "gemini_evaluation.xlsx"
     with pd.ExcelWriter(xlsx, engine="openpyxl") as w:
         pd.DataFrame(summary, columns=["Measure", "Value"]).to_excel(w, sheet_name="Summary", index=False)

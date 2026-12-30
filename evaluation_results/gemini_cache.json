@@ -2,7 +2,7 @@
  "R01": {
   "data": {
    "is_receipt": true,
-   "merchant": "Gerbang Alaf Restaurants Sdn Bhd",
+   "merchant": "McDonald's",
    "date_text": "01/11/2026",
    "date": "2026-11-01",
    "amount": 56.9,
@@ -10,54 +10,61 @@
     {
      "name": "HM CheeseBurger",
      "amount": 10.94,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Small Cone",
      "amount": 1.42,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "HM CheeseBurger",
      "amount": 10.94,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Nasi Lemak+1AGSpicy",
      "amount": 14.86,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Iced Mango Peach",
      "amount": 0.66,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Reg Gochujan Dlx",
      "amount": 14.86,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 9.44,
+  "seconds": 10.4,
   "error": null
  },
  "R02": {
   "data": {
    "is_receipt": true,
-   "merchant": "MR. D.I.Y.",
+   "merchant": "MR. D.I.Y. (EM) SDN. BHD.",
    "date_text": "02/11/2026",
    "date": "2026-11-02",
    "amount": 17.5,
    "items": [
     {
      "name": "BANANA-YA TWS EARPHONE XM-030",
-     "amount": 17.5,
+     "amount": 26.9,
+     "discount": 9.4,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 10.3,
+  "seconds": 2.95,
   "error": null
  },
  "R03": {
@@ -69,18 +76,20 @@
    "amount": 15.45,
    "items": [
     {
-     "name": "1029597SG SERUM MU SPRAY",
+     "name": "SERUM MU SPRAY",
      "amount": 15.45,
-     "category": "Health"
+     "discount": 0.0,
+     "category": "Shopping"
     },
     {
-     "name": "95448 WS BASKET TRACKING",
+     "name": "WS BASKET TRACKING",
      "amount": 0.0,
-     "category": "Shopping"
+     "discount": 0.0,
+     "category": null
     }
    ]
   },
-  "seconds": 11.55,
+  "seconds": 4.16,
   "error": null
  },
  "R04": {
@@ -94,16 +103,18 @@
     {
      "name": "100057409-MAGNOLIA ALM",
      "amount": 2.8,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "32100265-VERO-P TOOTHB",
      "amount": 2.8,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 12.24,
+  "seconds": 6.3,
   "error": null
  },
  "R05": {
@@ -117,21 +128,24 @@
     {
      "name": "EYE MO MOIST EYEDR",
      "amount": 8.5,
+     "discount": 0.0,
      "category": "Health"
     },
     {
      "name": "EYE MO MOIST EYEDR",
-     "amount": 0.0,
+     "amount": 8.5,
+     "discount": 8.5,
      "category": "Health"
     },
     {
      "name": "WS BASKET TRACKING",
      "amount": 0.0,
+     "discount": 0.0,
      "category": null
     }
    ]
   },
-  "seconds": 12.66,
+  "seconds": 4.83,
   "error": null
  },
  "R06": {
@@ -144,22 +158,25 @@
    "items": [
     {
      "name": "5001-52-51 WRITING BOOK",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Education"
     },
     {
      "name": "LOONEY TUNES BABY WIPES 80S",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     },
     {
      "name": "TISSUES 18CMX18CM 3PLY X 130S",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 23.56,
+  "seconds": 9.79,
   "error": null
  },
  "R07": {
@@ -173,11 +190,12 @@
     {
      "name": "HAUSBOOM COLA 325ML",
      "amount": 2.0,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 14.63,
+  "seconds": 3.33,
   "error": null
  },
  "R08": {
@@ -191,19 +209,15 @@
     {
      "name": "Primax 95",
      "amount": 65.12,
-     "category": "Transport"
-    },
-    {
-     "name": "Budi95",
-     "amount": -35.12,
+     "discount": 35.12,
      "category": "Transport"
     }
    ]
   },
-  "seconds": 6.24,
+  "seconds": 4.73,
   "error": null
  },
- "R10": {
+ "R09": {
   "data": {
    "is_receipt": true,
    "merchant": "PASARMINI AL SULAIMAN",
@@ -212,34 +226,36 @@
    "amount": 28.0,
    "items": [
     {
-     "name": "GAS B",
+     "name": "@ GAS B",
      "amount": 28.0,
-     "category": "Utilities"
+     "discount": 0.0,
+     "category": "Groceries"
     }
    ]
   },
-  "seconds": 19.67,
+  "seconds": 9.87,
   "error": null
  },
- "R11": {
+ "R10": {
   "data": {
    "is_receipt": true,
    "merchant": "MIXUE",
-   "date_text": "2026-10-29 17:00:58",
+   "date_text": "2026-10-29",
    "date": "2026-10-29",
    "amount": 6.5,
    "items": [
     {
-     "name": "[C6] Pearl Classical Milk Tea (East)(L)",
+     "name": "Pearl Classical Milk Tea (East)(L)",
      "amount": 6.5,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 19.25,
+  "seconds": 6.71,
   "error": null
  },
- "R12": {
+ "R11": {
   "data": {
    "is_receipt": true,
    "merchant": "NINSO GLOBAL SDN BHD",
@@ -249,50 +265,58 @@
    "items": [
     {
      "name": "CAMMER DISH WASH (LIME) 900ML",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     },
     {
      "name": "DAILY MOTH BALLS COLOUR 250G",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     },
     {
-     "name": "FOOD CARRIER ROLL W. HANDLE 10X11 90S (S)",
-     "amount": 2.52,
+     "name": "FOOD CARRIER ROLL W.HANDLE 10X11 90S (S)",
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     },
     {
      "name": "KACANG BUNGA 140G",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Food and Beverage"
     },
     {
      "name": "LADIES BELT 1.5CMX1.1M",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Shopping"
     },
     {
      "name": "MURUKU AYAM PEDAS 160G",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Food and Beverage"
     },
     {
      "name": "NESTLE HONEY STAR BUDGET PACK 70G",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Food and Beverage"
     },
     {
      "name": "WIN2 JOYSTIX CHOC CRM BOX 40G 2IN1",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 14.24,
+  "seconds": 15.4,
   "error": null
  },
- "R13": {
+ "R12": {
   "data": {
    "is_receipt": true,
    "merchant": "Watsons",
@@ -303,62 +327,64 @@
     {
      "name": "SILKY WHT PP M/B",
      "amount": 9.45,
+     "discount": 0.0,
      "category": "Shopping"
-    },
-    {
-     "name": "WS BASKET TRACKING",
-     "amount": 0.0,
-     "category": null
     }
    ]
   },
-  "seconds": 7.95,
+  "seconds": 4.15,
   "error": null
  },
- "R15": {
+ "R13": {
   "data": {
    "is_receipt": true,
    "merchant": "HB FRESH MART",
-   "date_text": "16/11/2026",
+   "date_text": "16/11/2026 12:06 pm",
    "date": "2026-11-16",
    "amount": 35.0,
    "items": [
     {
      "name": "SAWI PUTIH",
      "amount": 3.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "SAYUR CAMPUR",
      "amount": 3.16,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "SAWI BIASA",
      "amount": 7.15,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "ASAM KEPING 50G",
      "amount": 1.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "REMPEYEK CRISPY NEK ABAI",
      "amount": 5.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "IKAN TULAI ORI",
      "amount": 14.47,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 10.59,
+  "seconds": 7.78,
   "error": null
  },
- "R16": {
+ "R14": {
   "data": {
    "is_receipt": true,
    "merchant": "SERVAY EVERGREEN SDN BHD",
@@ -369,29 +395,33 @@
     {
      "name": "EG ENT-148 CANDY TOY",
      "amount": 2.99,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "MCYS OATKRUNCH STRWB",
      "amount": 11.49,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "TONG GARDEN JUMBO RA",
      "amount": 1.99,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "WHOLE BREAD",
      "amount": 6.5,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 10.48,
+  "seconds": 11.3,
   "error": null
  },
- "R17": {
+ "R15": {
   "data": {
    "is_receipt": true,
    "merchant": "TCT TRADING SDN BHD",
@@ -402,42 +432,46 @@
     {
      "name": "COLOURING BOOK -BH2",
      "amount": 2.9,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Education"
     },
     {
      "name": "DRAWING COLOR BOOK",
      "amount": 2.6,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Education"
     },
     {
      "name": "ICE CREAM PLAY SET -A",
      "amount": 10.6,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 9.33,
+  "seconds": 45.39,
   "error": null
  },
- "R18": {
+ "R16": {
   "data": {
    "is_receipt": true,
    "merchant": "MIXUE",
-   "date_text": "2026-11-03",
+   "date_text": "2026-11-03 18:18:24",
    "date": "2026-11-03",
    "amount": 3.0,
    "items": [
     {
      "name": "Fresh Lemonade (East)",
      "amount": 3.0,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 13.78,
+  "seconds": 5.36,
   "error": null
  },
- "R19": {
+ "R17": {
   "data": {
    "is_receipt": true,
    "merchant": "CHAU SUI TECK (BDC) SDN BHD",
@@ -448,69 +482,81 @@
     {
      "name": "MOUNTAIN DEW GAS DRINK 1.5L",
      "amount": 4.2,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "NESTLE 14'S 3 IN 1 MILO 33GM",
      "amount": 16.4,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "NESCAFE 25'S 3 IN 1 COFFEE 18G",
      "amount": 18.7,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "MS KUIH BUNGA 600GM",
      "amount": 8.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "CHUNG FATT SMALL BREAD 250GM SWEET",
      "amount": 12.6,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "MIBO COLOURING FLAVOURE 28ML",
      "amount": 7.8,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "MIBO PANDAN PASTE 30ML",
      "amount": 7.8,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "SAZARICE COARSE GRAIN SUGAR 1.",
+     "name": "SAZARICE COARSE GRAIN SUGAR",
      "amount": 5.7,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "BIG ONION",
      "amount": 5.64,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "RED ONION",
      "amount": 11.0,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "PHOENIX 10'S DELICIOUS RED APP",
      "amount": 13.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "CAP UDANG EMAS COOKING OIL 1.",
+     "name": "CAP UDANG EMAS COOKING OIL 1.0",
      "amount": 7.5,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 8.28,
+  "seconds": 9.88,
   "error": null
  },
- "R20": {
+ "R18": {
   "data": {
    "is_receipt": true,
    "merchant": "KHAN SUPERMARKET SDN BHD",
@@ -519,76 +565,89 @@
    "amount": 172.3,
    "items": [
     {
-     "name": "MI SEDAAP KARI ORI ORI 77GX5",
+     "name": "MI SEDAAP KARI ORI CRI 77GX5",
      "amount": 4.8,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "MI SEDAAP GORENG ASLI 91GX5",
      "amount": 4.7,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "MILO 900G",
      "amount": 21.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "INDOCAFE OE 200G REFILL PACK",
      "amount": 18.3,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "TEPUNG PULUT 500G CAP TERATAI",
      "amount": 15.6,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "SANTAN POWDER CAP TANJUNG KELAPA 4X50G",
      "amount": 14.7,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MAYA INSTANT YEAST 5S",
+     "name": "MIBO INSTANT YEAST 5S",
      "amount": 4.3,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "PEWARNA MERAH MUDA 25ML",
      "amount": 2.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "TELUR GRED E 30S",
      "amount": 35.0,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "SHIELDTOX MIK KD 2X5.25ML",
      "amount": 24.9,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "JAGUNG MANIS ALA KRIM 425GM",
      "amount": 9.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "KACANG TANAH 500G",
+     "name": "KACANG TANAH 500G KTO",
      "amount": 11.0,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "BAWANG BESAR 500G",
+     "name": "BAWANG BESAR 500G BBO",
      "amount": 5.0,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 11.36,
+  "seconds": 14.46,
   "error": null
  },
- "R22": {
+ "R19": {
   "data": {
    "is_receipt": true,
    "merchant": "ABC SUPERSTORE",
@@ -597,36 +656,41 @@
    "amount": 31.8,
    "items": [
     {
-     "name": "888 100G KARI DAGING",
+     "name": "BBB 100G KARI DAGING",
      "amount": 4.99,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "BERPADU 1KG KENTUCKY FLOUR",
      "amount": 7.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "BURUH OIL 1KG",
      "amount": 6.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "MAGGI 79GX5+1 CURRY",
      "amount": 5.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "NUTRIPLUS SELENIUM EGG (H) 10'S",
      "amount": 6.9,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 11.16,
+  "seconds": 16.64,
   "error": null
  },
- "R25": {
+ "R20": {
   "data": {
    "is_receipt": true,
    "merchant": "MOMOYO SABAH CITY MALL",
@@ -637,14 +701,15 @@
     {
      "name": "Blueberry Banana Smoothie Normal Sugar",
      "amount": 9.9,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 13.45,
+  "seconds": 16.7,
   "error": null
  },
- "R26": {
+ "R21": {
   "data": {
    "is_receipt": true,
    "merchant": "WHYFROYO HOLDING SDN BHD",
@@ -655,14 +720,15 @@
     {
      "name": "MEDIUM",
      "amount": 14.9,
+     "discount": 0.0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 12.17,
+  "seconds": 13.65,
   "error": null
  },
- "R27": {
+ "R22": {
   "data": {
    "is_receipt": true,
    "merchant": "MATAHARI ONE BORNEO",
@@ -673,14 +739,15 @@
     {
      "name": "MF4499-15.50 LADY MUSLIMAH T-SHIRT LS S-XL",
      "amount": 7.9,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 7.0,
+  "seconds": 15.97,
   "error": null
  },
- "R28": {
+ "R23": {
   "data": {
    "is_receipt": true,
    "merchant": "EVERWIN (SABAH) SDN BHD",
@@ -691,14 +758,15 @@
     {
      "name": "LADA KERING YIDO T/T (KG)",
      "amount": 2.28,
+     "discount": 0.0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 8.66,
+  "seconds": 5.01,
   "error": null
  },
- "R29": {
+ "R24": {
   "data": {
    "is_receipt": true,
    "merchant": "SERVAY EVERGREEN SDN BHD",
@@ -707,39 +775,42 @@
    "amount": 3.45,
    "items": [
     {
-     "name": "DRIED CHILI VITU",
+     "name": "DRIED CHILI YITU",
      "amount": 3.44,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 8.98,
+  "seconds": 8.74,
   "error": null
  },
- "R30": {
+ "R25": {
   "data": {
    "is_receipt": true,
    "merchant": "Guardian Health And Beauty Sdn Bhd",
    "date_text": "24/09/2026",
    "date": "2026-09-24",
-   "amount": 47.75,
+   "amount": 47.77,
    "items": [
     {
      "name": "IL HYDRA FW 100G",
-     "amount": 23.34,
+     "amount": 38.9,
+     "discount": 15.56,
      "category": "Health"
     },
     {
      "name": "TR B5 MOIST 50G",
-     "amount": 24.43,
+     "amount": 34.9,
+     "discount": 10.47,
      "category": "Health"
     }
    ]
   },
-  "seconds": 8.05,
+  "seconds": 7.17,
   "error": null
  },
- "R31": {
+ "R26": {
   "data": {
    "is_receipt": true,
    "merchant": "ECO-SHOP MARKETING BERHAD (EBN)",
@@ -750,24 +821,27 @@
     {
      "name": "72100284-ECO FLOOR MAT",
      "amount": 2.8,
+     "discount": 0,
      "category": "Shopping"
     },
     {
-     "name": "41205118-KREATI WHT MAS",
+     "name": "41205118-KREATIF WHT MAS",
      "amount": 2.8,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "32270008-EXCUE BAMBOO",
      "amount": 2.8,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 12.85,
+  "seconds": 7.28,
   "error": null
  },
- "R32": {
+ "R27": {
   "data": {
    "is_receipt": true,
    "merchant": "ECO-SHOP MARKETING BERHAD (EBN)",
@@ -776,16 +850,17 @@
    "amount": 2.8,
    "items": [
     {
-     "name": "14055010-SUMMER D.WAT",
+     "name": "14055010-SUMMER D. WAT",
      "amount": 2.8,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 12.07,
+  "seconds": 6.52,
   "error": null
  },
- "R33": {
+ "R28": {
   "data": {
    "is_receipt": true,
    "merchant": "KOLOMBONG MARKETING SDN BHD",
@@ -796,14 +871,15 @@
     {
      "name": "SMALL POLYFOAM BOX [S6CL]",
      "amount": 15.9,
+     "discount": 0.0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 13.05,
+  "seconds": 7.72,
   "error": null
  },
- "R34": {
+ "R29": {
   "data": {
    "is_receipt": true,
    "merchant": "CKS",
@@ -812,16 +888,17 @@
    "amount": 6.0,
    "items": [
     {
-     "name": "MAGGI ENAKKK LADA KERING KERITING 120G",
+     "name": "MAGI ENAKKK LADA KERING KERITING 120G",
      "amount": 6.0,
+     "discount": 0.0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 13.11,
+  "seconds": 10.32,
   "error": null
  },
- "R35": {
+ "R30": {
   "data": {
    "is_receipt": true,
    "merchant": "CKS Grocer",
@@ -832,14 +909,15 @@
     {
      "name": "LAAGI ENAKKK LADA KERING YIDO 120G",
      "amount": 2.3,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 14.39,
+  "seconds": 6.76,
   "error": null
  },
- "R36": {
+ "R31": {
   "data": {
    "is_receipt": true,
    "merchant": "99 SPEED MART (EM) SDN BHD",
@@ -850,14 +928,15 @@
     {
      "name": "647 DAPURDELI CILI KERING 6",
      "amount": 1.75,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 15.83,
+  "seconds": 6.27,
   "error": null
  },
- "R37": {
+ "R32": {
   "data": {
    "is_receipt": true,
    "merchant": "KFC City Mall",
@@ -868,47 +947,52 @@
     {
      "name": "KOMBO JIMAT DUO FOR RM26.99 VOUCHER",
      "amount": 0.0,
+     "discount": 0.0,
      "category": "Food and Beverage"
     },
     {
      "name": "CHEEZY WEDGES (L)",
      "amount": 8.99,
+     "discount": 0.0,
      "category": "Food and Beverage"
     },
     {
      "name": "SIGNATURE BOX - CLASSIC",
      "amount": 21.99,
+     "discount": 0.0,
      "category": "Food and Beverage"
     },
     {
      "name": "COLONEL BOX",
      "amount": 17.99,
+     "discount": 0.0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 15.83,
+  "seconds": 6.95,
   "error": null
  },
- "R38": {
+ "R33": {
   "data": {
    "is_receipt": true,
    "merchant": "THAISENG SUPERMARKET SDN BHD",
-   "date_text": "20/10/2026 12:30:35 PM",
+   "date_text": "20/10/2026",
    "date": "2026-10-20",
    "amount": 3.25,
    "items": [
     {
      "name": "Lada Kering Besar",
      "amount": 3.25,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 4.52,
+  "seconds": 6.96,
   "error": null
  },
- "R39": {
+ "R34": {
   "data": {
    "is_receipt": true,
    "merchant": "SERVAY EVERGREEN SDN BHD",
@@ -918,20 +1002,22 @@
    "items": [
     {
      "name": "DOWNY MYSTIQUE REFIL",
-     "amount": 14.99,
-     "category": "Shopping"
+     "amount": 18.99,
+     "discount": 4.0,
+     "category": "Groceries"
     },
     {
      "name": "RED/GREEN CORAL",
      "amount": 4.6,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 7.14,
+  "seconds": 6.04,
   "error": null
  },
- "R40": {
+ "R35": {
   "data": {
    "is_receipt": true,
    "merchant": "SERVAY EVERGREEN SDN BHD",
@@ -941,43 +1027,47 @@
    "items": [
     {
      "name": "DRIED CHILI YITU",
-     "amount": 2.52,
+     "amount": 2.94,
+     "discount": 0.42,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 8.17,
+  "seconds": 8.85,
   "error": null
  },
- "R41": {
+ "R36": {
   "data": {
    "is_receipt": true,
    "merchant": "Moca Coffee",
-   "date_text": "29/10/2026 5:20 pm",
+   "date_text": "29/10/2026",
    "date": "2026-10-29",
    "amount": 31.6,
    "items": [
     {
      "name": "Classic Nasi Lemak",
      "amount": 3.9,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Carbonara Chicken Spaghetti",
      "amount": 25.8,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "Peach Tea Combo",
      "amount": 1.9,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 12.01,
+  "seconds": 5.89,
   "error": null
  },
- "R42": {
+ "R37": {
   "data": {
    "is_receipt": true,
    "merchant": "KK TETAP JAYA SDN BHD",
@@ -988,37 +1078,40 @@
     {
      "name": "Lada Kering (Besar) Yitu 3kg+- / bag",
      "amount": 3.0,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 8.68,
+  "seconds": 7.85,
   "error": null
  },
- "R43": {
+ "R38": {
   "data": {
    "is_receipt": true,
-   "merchant": "MOMOYO SABAH CITY MALL",
+   "merchant": "MOMOYO SARAH CITY MALL",
    "date_text": "2026-11-04",
    "date": "2026-11-04",
    "amount": 7.9,
    "items": [
     {
-     "name": "Jasmine Green Milk Tea",
+     "name": "Jasmine Green Milk Tea Normal Ice/Normal Sugar",
      "amount": 7.9,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "(Gift)Ice Cream (Vanilla)",
      "amount": 2.0,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 8.31,
+  "seconds": 7.51,
   "error": null
  },
- "R44": {
+ "R39": {
   "data": {
    "is_receipt": true,
    "merchant": "BATARAS HYPERMARKET",
@@ -1029,14 +1122,15 @@
     {
      "name": "CILI KERING GEMUK",
      "amount": 2.63,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 5.12,
+  "seconds": 6.4,
   "error": null
  },
- "R45": {
+ "R40": {
   "data": {
    "is_receipt": true,
    "merchant": "MY KBox",
@@ -1047,14 +1141,15 @@
     {
      "name": "Block Billing-18:04",
      "amount": 33.0,
+     "discount": 0.0,
      "category": "Entertainment"
     }
    ]
   },
-  "seconds": 8.82,
+  "seconds": 5.72,
   "error": null
  },
- "R46": {
+ "R41": {
   "data": {
    "is_receipt": true,
    "merchant": "MY KBox",
@@ -1065,14 +1160,15 @@
     {
      "name": "Block Billing-20:18",
      "amount": 33.0,
+     "discount": 0.0,
      "category": "Entertainment"
     }
    ]
   },
-  "seconds": 9.87,
+  "seconds": 6.51,
   "error": null
  },
- "R47": {
+ "R42": {
   "data": {
    "is_receipt": true,
    "merchant": "NINSO GLOBAL SDN BHD",
@@ -1081,76 +1177,89 @@
    "amount": 36.0,
    "items": [
     {
-     "name": "BOBB ELEC BLACK CABLE TIE 42G 3X150",
+     "name": "BO8B ELEC BLACK CABLE TIE 42G 3X150",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Shopping"
     },
     {
      "name": "CAREMATE HANGING TISSUE 640SHT",
      "amount": 4.8,
+     "discount": 0.8,
      "category": "Groceries"
     },
     {
-     "name": "CORDTOZ CURRY BOOMZ 100G",
+     "name": "CORNTOZ CURRY BOOMZ 100G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NABATI COOKIES EXTRA COOKIE CRM 112G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NABATI COOKIES EXTRA RICHEESE 112G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NABATI COOKIES EXTRA RICHOCO 112G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NESTLE KOKO KRUNCH BUDGET PACK 70G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NESTLE KOKO KRUNCH STRWB BUDGET PACK 70G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "NESTLE MILO BUDGET PACK 70G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
-     "name": "INSO YTL0525-3G NANO STICKY HOOK 3S",
+     "name": "NNSO YTL0525-3G NANO STICKY HOOK 3S",
      "amount": 4.8,
+     "discount": 0.8,
      "category": "Shopping"
     },
     {
      "name": "OH MAI POWDER DTRGNT LAVENDER FRESH 700G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Groceries"
     },
     {
      "name": "TATAWA CLASSIC COOKIES CHOC CAKE 70G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     },
     {
      "name": "TATAWA MINI BITE DOUBLE CHOC 120G",
      "amount": 2.4,
+     "discount": 0.4,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 13.0,
+  "seconds": 10.69,
   "error": null
  },
- "R48": {
+ "R43": {
   "data": {
    "is_receipt": true,
    "merchant": "NINSO GLOBAL SDN BHD",
@@ -1160,30 +1269,34 @@
    "items": [
     {
      "name": "B05A KTCH STEAM RACK",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Shopping"
     },
     {
-     "name": "DLXTEALIVE SIGNATURE MILK TEA 250ML",
-     "amount": 5.04,
+     "name": "DLxTEALIVE SIGNATURE MILK TEA 250ML",
+     "amount": 5.6,
+     "discount": 0.56,
      "category": "Food and Beverage"
     },
     {
      "name": "NINSO YTL0532-6G NANO STICKY HOOK 6S",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Shopping"
     },
     {
      "name": "ST.STEEL FOOD TONGS 14 INCH",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 11.7,
+  "seconds": 7.57,
   "error": null
  },
- "R49": {
+ "R44": {
   "data": {
    "is_receipt": true,
    "merchant": "MATAHARI ONE BORNEO",
@@ -1192,16 +1305,17 @@
    "amount": 25.9,
    "items": [
     {
-     "name": "MF GTIST SO MEN KNITTED SHIRT TOP L/S",
+     "name": "MF C11ST 30 MEN KNITTED SHIRT TOP L/S",
      "amount": 25.9,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 14.75,
+  "seconds": 8.01,
   "error": null
  },
- "R50": {
+ "R45": {
   "data": {
    "is_receipt": true,
    "merchant": "EVERWIN (SABAH) SDN BHD",
@@ -1210,44 +1324,50 @@
    "amount": 25.1,
    "items": [
     {
-     "name": "PLASTIC BAG RM0.20",
+     "name": "PLASTIC BAG",
      "amount": 0.2,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "KINA EVAPORATED CREAMER 390GX48",
      "amount": 3.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "KERSANI NASI LEMAK 200GM X24",
      "amount": 11.9,
-     "category": "Food and Beverage"
-    },
-    {
-     "name": "AKASA HIMALAYAN PINK ROCK SALT (POUCH) 500",
-     "amount": 2.3,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "C&S CUSTARD BUN 6'S 350G",
-     "amount": 4.0,
-     "category": "Food and Beverage"
+     "name": "AKASA HIMALAYAN PINK ROCK SALT (POUCH) 500G",
+     "amount": 2.3,
+     "discount": 0,
+     "category": "Groceries"
     },
     {
-     "name": "LIGHT SOYA SAUCE 330ML (KICAP CAIR CAP AYAM",
+     "name": "C&S CUSTARD BUN 5'S 350G",
+     "amount": 4.0,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "LIGHT SOYA SAUCE 330ML (KICAP CAIR CAP AYAM)",
      "amount": 3.5,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 14.24,
+  "seconds": 7.59,
   "error": null
  },
- "R51": {
+ "R46": {
   "data": {
    "is_receipt": true,
-   "merchant": "Ayam Gepuk Pak Gendut",
+   "merchant": "AYAM GEPUK Pak Gendut",
    "date_text": "12-10-2026",
    "date": "2026-10-12",
    "amount": 12.5,
@@ -1255,14 +1375,15 @@
     {
      "name": "Ayam Gepuk CRISPY SET A . [Random/Pedas]",
      "amount": 12.5,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 11.78,
+  "seconds": 5.51,
   "error": null
  },
- "R52": {
+ "R47": {
   "data": {
    "is_receipt": true,
    "merchant": "SERVAY EVERGREEN",
@@ -1272,15 +1393,16 @@
    "items": [
     {
      "name": "CHICKEN WING LOOSE",
-     "amount": 4.46,
+     "amount": 5.05,
+     "discount": 0.59,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 14.7,
+  "seconds": 8.71,
   "error": null
  },
- "R53": {
+ "R48": {
   "data": {
    "is_receipt": true,
    "merchant": "CHAU SUI TECK (BDC) SDN BHD",
@@ -1291,140 +1413,161 @@
     {
      "name": "\"FUJAISHI\" 3-TIERS S/S STEAMER W/T",
      "amount": 228.0,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 14.89,
+  "seconds": 8.53,
   "error": null
  },
- "R54": {
+ "R49": {
   "data": {
    "is_receipt": true,
    "merchant": "CHAU SUI TECK (BDC) SDN BHD",
    "date_text": "03 Oct 2026",
    "date": "2026-10-03",
-   "amount": 205.0,
+   "amount": 202.2,
    "items": [
     {
-     "name": "MAGGI 5'S INSTANT NOODLE",
+     "name": "MAGGI 5'S INSTANT NOODLE 80GM",
      "amount": 6.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MAGGI 6'S NOODLE",
+     "name": "MAGGI 6'S NOODLE 78GM(ASAM LAK",
      "amount": 6.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MUNCHYS OAT KRUNCH",
+     "name": "MUNCHYS OAT KRUNCH 390GM(STRAW",
      "amount": 11.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "ORI SANDWICH BISCUITS",
+     "name": "ORI SANDWICH BISCUITS 630GM(VA",
      "amount": 9.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "NESTLE 8'S 3 IN 1 MILO",
+     "name": "NESTLE 8'S 3 IN 1 MILO MALT 33",
      "amount": 9.6,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "HWA TAI 35'S BISCUITS PINEAPPLE",
      "amount": 21.8,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "TENGY 10'S POP UP TISSUE",
+     "name": "TENGY 10'S POP UP TISSUE(350 S",
      "amount": 7.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MS KUIH IKAN",
+     "name": "MS KUIH IKAN 550GM",
      "amount": 8.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "RYZ MEN SHOE",
+     "name": "RYZ MEN SHOE(CHINA)",
      "amount": 18.9,
+     "discount": 0,
      "category": "Shopping"
     },
     {
-     "name": "SAFI SHAYLA SUPA SHAMPOO",
+     "name": "SAFI SHAYLA SUPA SHAMPOO 300GM",
      "amount": 11.9,
+     "discount": 0,
      "category": "Shopping"
     },
     {
-     "name": "LOREAL SHAMPOO ELSEVE",
+     "name": "L'OREAL SHAMPOO ELSEVE 280ML(E",
      "amount": 17.9,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "SEMPO 1000'S HANGING TISSUE",
      "amount": 6.0,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "BIO-ZIP DETERGENT POWDER",
+     "name": "BIO-ZIP DETERGENT POWDER 2.3 KGS",
      "amount": 12.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "NIPS CHOCOLATE COATED PEANUT",
+     "name": "NIP'S CHOCOLATE COATED PEANUT",
      "amount": 2.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MS KUIH BUNGA",
+     "name": "MS KUIH BUNGA 600gm",
      "amount": 8.9,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MARIGOLD SWEETENED CREAMER",
+     "name": "MARIGOLD SWEETENED CREAMER 1.0",
      "amount": 7.3,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "MARIGOLD EVAPORATED CREAMER",
+     "name": "MARIGOLD EVAPORATED CREAMER 390G",
      "amount": 14.4,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "SAI 10'S JAZZ APPLE",
+     "name": "SAI 10'S JAZZ APPLE(S/A)",
      "amount": 12.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
-     "name": "JL RED BEAN PASTE",
+     "name": "JL RED BEAN PASTE 900GM(TAUSA)",
      "amount": 6.9,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 16.38,
+  "seconds": 12.02,
   "error": null
  },
- "R55": {
+ "R50": {
   "data": {
    "is_receipt": true,
    "merchant": "BOBO PLAYGORUND",
-   "date_text": "2026-11-09",
+   "date_text": "2026-11-09 13:17:52",
    "date": "2026-11-09",
    "amount": 19.0,
    "items": [
     {
      "name": "2 YEARS BELOW",
      "amount": 19.0,
+     "discount": 0.0,
      "category": "Entertainment"
     }
    ]
   },
-  "seconds": 11.32,
+  "seconds": 5.42,
   "error": null
  },
- "R56": {
+ "R51": {
   "data": {
    "is_receipt": true,
    "merchant": "HB FRESH MART",
@@ -1435,24 +1578,27 @@
     {
      "name": "IKAN TULAI ORI",
      "amount": 15.08,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "DIAMOND MINYAK MASAK 1KG",
      "amount": 7.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "CSR GULA KASAR 1KG",
      "amount": 6.0,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 12.87,
+  "seconds": 7.7,
   "error": null
  },
- "R57": {
+ "R52": {
   "data": {
    "is_receipt": true,
    "merchant": "TKS HYPERSAVE SDN BHD",
@@ -1461,91 +1607,107 @@
    "amount": 159.0,
    "items": [
     {
-     "name": "TOP DETRGENT POWDER BLOOMING FRESHNESS 2.1KG",
+     "name": "TOP DETRGENT POWDER BLOOMING FRESHNESS 2.1KG PIN",
      "amount": 14.4,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Groceries"
     },
     {
      "name": "SOFTLAN LAVENDER FRESH 3.3L REFILL",
      "amount": 11.0,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Groceries"
     },
     {
      "name": "SUNNY/88 DISH WASH LIME 3.6ltr",
      "amount": 8.9,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Groceries"
     },
     {
      "name": "MOUNTAIN DEW 1.5L",
      "amount": 3.2,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "888 KOPI 'O' COFFEE MIXTURE BAG 20'S 10G",
      "amount": 24.4,
-     "category": "Groceries"
+     "discount": 0,
+     "category": "Food and Beverage"
     },
     {
      "name": "MUI YAK KUIH ASSORTED",
      "amount": 15.8,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "NOVELTY ROTI PANJANG 550G",
      "amount": 11.0,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "AMBI PUR MINI FRESH SUNBEAM 2'S 4.5ML (N)",
      "amount": 25.0,
-     "category": "Shopping"
+     "discount": 0,
+     "category": "Groceries"
     },
     {
      "name": "JASMINE SANTAN KELAPA 200ML",
      "amount": 6.8,
-     "category": "Groceries"
+     "discount": 0,
+     "category": "Food and Beverage"
     },
     {
      "name": "CAP BUNGA TERATAI ASAM JAWA 300G",
      "amount": 3.4,
-     "category": "Groceries"
+     "discount": 0,
+     "category": "Food and Beverage"
     },
     {
      "name": "BOH TEABAG CATERING 25'S",
      "amount": 5.0,
-     "category": "Groceries"
+     "discount": 0,
+     "category": "Food and Beverage"
     },
     {
      "name": "TONG GARDEN HONEY CASHEWNUT 40G",
      "amount": 3.6,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "TONG GARDEN SALTED CASHEWNUT 40G",
      "amount": 3.6,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "NOVELTY ROTI KELAPA 240G",
      "amount": 4.2,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "NOVELTY ROTI KACANG HITAM 220G",
      "amount": 4.2,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "M&M'S MILK CHOCOLATE CANDIES FUNSIZE 175.5G",
      "amount": 14.5,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 11.5,
+  "seconds": 8.02,
   "error": null
  },
- "R58": {
+ "R53": {
   "data": {
    "is_receipt": true,
    "merchant": "SABANAH TRADING SDN BHD",
@@ -1556,29 +1718,33 @@
     {
      "name": "BERAS SABANAH 10KG",
      "amount": 161.4,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "BIJI BIJAN +/-",
      "amount": 8.5,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "SPRITE 1.5L",
      "amount": 45.9,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "YUEWA 4S",
      "amount": 13.5,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 10.33,
+  "seconds": 7.43,
   "error": null
  },
- "R59": {
+ "R54": {
   "data": {
    "is_receipt": true,
    "merchant": "WANGSA SPEEDMART 2",
@@ -1589,27 +1755,30 @@
     {
      "name": "MP SUNKIST YOGHURT CREAMSICLE 65MLX4'S (260ML)",
      "amount": 13.2,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "CHINA RED GLOBE 6.5KG \"BASKET\"",
      "amount": 5.33,
+     "discount": 0,
      "category": "Groceries"
     },
     {
      "name": "CHINA AUTUMN ROYAL BLACK GRAPE (10X500G)",
      "amount": 11.99,
+     "discount": 0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 7.64,
+  "seconds": 7.68,
   "error": null
  },
- "R60": {
+ "R55": {
   "data": {
    "is_receipt": true,
-   "merchant": "AYAM GEPUK Pak Gendut",
+   "merchant": "Ayam Gepuk Pak Gendut",
    "date_text": "03-11-2026",
    "date": "2026-11-03",
    "amount": 12.5,
@@ -1617,14 +1786,15 @@
     {
      "name": "Ayam Gepuk CRISPY SET A . [Random/Pedas]",
      "amount": 12.5,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 9.98,
+  "seconds": 3.0,
   "error": null
  },
- "R61": {
+ "R56": {
   "data": {
    "is_receipt": true,
    "merchant": "Ayam Gepuk Pak Gendut",
@@ -1633,16 +1803,17 @@
    "amount": 14.0,
    "items": [
     {
-     "name": "Ayam Gepuk CRISPY SET A .[Random/Pedas/Teh O Ais ]",
+     "name": "Ayam Gepuk CRISPY SET A . [Random/Pedas/Teh O Ais]",
      "amount": 14.0,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 8.49,
+  "seconds": 3.06,
   "error": null
  },
- "R70": {
+ "R57": {
   "data": {
    "is_receipt": true,
    "merchant": "MOMOYO SABAH CITY MALL",
@@ -1653,14 +1824,15 @@
     {
      "name": "Da Hong Pao Milk Tea Normal Ice/Less Sugar",
      "amount": 7.9,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 6.13,
+  "seconds": 2.92,
   "error": null
  },
- "R71": {
+ "R58": {
   "data": {
    "is_receipt": true,
    "merchant": "ECO-SHOP MARKETING BERHAD (EBN)",
@@ -1670,30 +1842,34 @@
    "items": [
     {
      "name": "64545006-MAMA WOOD CH",
-     "amount": 5.6,
+     "amount": 6.6,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "41205072-HIRO MASKING T",
      "amount": 2.8,
+     "discount": 0,
      "category": "Shopping"
     },
     {
      "name": "11105079-YAKIN SPICY BBQ",
      "amount": 2.8,
+     "discount": 0,
      "category": "Food and Beverage"
     },
     {
      "name": "24040176-ECO COUNTER B",
      "amount": 0.6,
+     "discount": 0,
      "category": "Shopping"
     }
    ]
   },
-  "seconds": 13.12,
+  "seconds": 3.06,
   "error": null
  },
- "R72": {
+ "R59": {
   "data": {
    "is_receipt": true,
    "merchant": "NINSO GLOBAL SDN BHD",
@@ -1703,20 +1879,22 @@
    "items": [
     {
      "name": "BBQ GRILL WIRE NET 25X35CM",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Shopping"
     },
     {
      "name": "SO HONEY 150G",
-     "amount": 2.52,
+     "amount": 2.8,
+     "discount": 0.28,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 12.54,
+  "seconds": 2.78,
   "error": null
  },
- "R74": {
+ "R60": {
   "data": {
    "is_receipt": true,
    "merchant": "MIXUE",
@@ -1727,32 +1905,34 @@
     {
      "name": "Peach Bobo",
      "amount": 6.0,
+     "discount": 0.0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 11.39,
+  "seconds": 7.97,
   "error": null
  },
- "R75": {
+ "R61": {
   "data": {
    "is_receipt": true,
    "merchant": "PayDirect Toll",
-   "date_text": "06/11/2026 21:38:40",
+   "date_text": "06/11/2026",
    "date": "2026-11-06",
    "amount": 0.83,
    "items": [
     {
      "name": "Fare Usage - Barrier (Open System)",
      "amount": 0.83,
+     "discount": 0,
      "category": "Transport"
     }
    ]
   },
-  "seconds": 21.29,
+  "seconds": 5.7,
   "error": null
  },
- "R76": {
+ "R62": {
   "data": {
    "is_receipt": true,
    "merchant": "Spotify",
@@ -1763,14 +1943,15 @@
     {
      "name": "Spotify P49028B300",
      "amount": 9.5,
+     "discount": 0,
      "category": "Entertainment"
     }
    ]
   },
-  "seconds": 6.66,
+  "seconds": 6.63,
   "error": null
  },
- "R77": {
+ "R63": {
   "data": {
    "is_receipt": true,
    "merchant": "Loklok",
@@ -1781,14 +1962,15 @@
     {
      "name": "prd",
      "amount": 11.9,
+     "discount": 0,
      "category": "Food and Beverage"
     }
    ]
   },
-  "seconds": 17.59,
+  "seconds": 8.2,
   "error": null
  },
- "R78": {
+ "R64": {
   "data": {
    "is_receipt": true,
    "merchant": "BATU TOLL PLAZA",
@@ -1799,29 +1981,74 @@
     {
      "name": "Fare Usage - Barrier (Open System)",
      "amount": 2.5,
+     "discount": 0,
      "category": "Transport"
     }
    ]
   },
-  "seconds": 5.04,
+  "seconds": 7.52,
   "error": null
  },
- "R79": {
+ "R65": {
   "data": {
-   "is_receipt": true,
-   "merchant": "7-ELEVEN MALAYSIA SDN BHD",
-   "date_text": "23/08/2026",
-   "date": "2026-08-23",
-   "amount": 8.5,
+   "is_receipt": false,
+   "merchant": null,
+   "date_text": null,
+   "date": null,
+   "amount": null,
    "items": []
   },
-  "seconds": 17.81,
+  "seconds": 5.96,
   "error": null
  },
- "R84": {
+ "R66": {
   "data": {
    "is_receipt": true,
-   "merchant": "SERVAIS EVERGREEN SDN BHD",
+   "merchant": "Pizza Hut",
+   "date_text": "04/05/2025",
+   "date": "2025-05-04",
+   "amount": 36.05,
+   "items": [
+    {
+     "name": "PER PAN ALOHA CHICKEN",
+     "amount": 15.5,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "PER PAN ISLAND SUPREME",
+     "amount": 17.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 7.44,
+  "error": null
+ },
+ "R67": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Gerbang Alaf Restaurants Sdn Bhd",
+   "date_text": "18/06/2025",
+   "date": "2025-06-18",
+   "amount": 23.5,
+   "items": [
+    {
+     "name": "Nasi Lemak+2AGSpicy",
+     "amount": 18.49,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 4.54,
+  "error": null
+ },
+ "R68": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "SERVAY EVERGREEN",
    "date_text": "01/10/2026",
    "date": "2026-10-01",
    "amount": 4.1,
@@ -1829,16 +2056,671 @@
     {
      "name": "CHICKEN WING LOOSE",
      "amount": 3.47,
+     "discount": 0.4,
      "category": "Groceries"
     },
     {
-     "name": "HOT GARLIC",
+     "name": "GARLIC",
      "amount": 1.01,
+     "discount": 0.0,
      "category": "Groceries"
     }
    ]
   },
-  "seconds": 13.73,
+  "seconds": 6.7,
+  "error": null
+ },
+ "R69": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "ECO-SHOP MARKETING BERHAD (EBN)",
+   "date_text": "15/12/2026",
+   "date": "2026-12-15",
+   "amount": 2.8,
+   "items": [
+    {
+     "name": "100057946-EXCUE DAY SAN",
+     "amount": 2.8,
+     "discount": 0.0,
+     "category": "Shopping"
+    }
+   ]
+  },
+  "seconds": 6.21,
+  "error": null
+ },
+ "R70": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "ABC SUPERSTORE SDN BHD",
+   "date_text": "15/12/23",
+   "date": "2023-12-15",
+   "amount": 10.25,
+   "items": [
+    {
+     "name": "CHINA RED GLOBE GRAPE (KG)",
+     "amount": 5.03,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "LIBRESSE 32CMX6'S MAXI NIGHT WINGS",
+     "amount": 3.8,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "WALLS 64ML (63G) SPLIT LIME",
+     "amount": 1.4,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 5.26,
+  "error": null
+ },
+ "R71": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "SERVAY EVERGREEN",
+   "date_text": "16/12/2026",
+   "date": "2026-12-16",
+   "amount": 4.3,
+   "items": [
+    {
+     "name": "UDANG XL",
+     "amount": 4.32,
+     "discount": 0,
+     "category": "Groceries"
+    }
+   ]
+  },
+  "seconds": 5.82,
+  "error": null
+ },
+ "R72": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "NINSO GLOBAL SDN BHD",
+   "date_text": "13/12/26",
+   "date": "2026-12-13",
+   "amount": 27.7,
+   "items": [
+    {
+     "name": "CORNTOZ RING CREAMY CHEEZ 70G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "DENEX CHOCOLATE STICK 33GR 25",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "KACANG AYAM 140G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "KACANG BUNGA 140G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "MAGIC CRUNCH CORN SNCK CHOC 60G 2IN1",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "NABATI NEXTAR BROWNIE CHOCO DELIGHT 90G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "NESTLE HONEY STAR BUDGET PACK 70G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "NESTLE KOKO KRUNCH BUDGET PACK 70G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "NESTLE KOKO KRUNCH STRWB BUDGET PACK 70G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "NESTLE MILO BUDGET PACK 70G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    },
+    {
+     "name": "TARIK TARIK SWEETENED CREAMER 380G",
+     "amount": 2.8,
+     "discount": 0.28,
+     "category": "Groceries"
+    }
+   ]
+  },
+  "seconds": 4.62,
+  "error": null
+ },
+ "R73": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "SERVAY EVERGREEN SDN BHD",
+   "date_text": "14/12/2026",
+   "date": "2026-12-14",
+   "amount": 16.8,
+   "items": [
+    {
+     "name": "KIMBALL CHEESY CARBONARA PASTA SAUCE 290",
+     "amount": 5.99,
+     "discount": 1.0,
+     "category": "Groceries"
+    },
+    {
+     "name": "TEMBIKAI MERAH / RED WATERMELON",
+     "amount": 1.13,
+     "discount": 0.0,
+     "category": "Groceries"
+    },
+    {
+     "name": "DOMENICA PASTA SPAGHETTI 500G",
+     "amount": 3.79,
+     "discount": 0.0,
+     "category": "Groceries"
+    },
+    {
+     "name": "QL OMEGA CHICKEN EGG LARGE 10'S",
+     "amount": 6.89,
+     "discount": 0.0,
+     "category": "Groceries"
+    }
+   ]
+  },
+  "seconds": 5.34,
+  "error": null
+ },
+ "R74": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Watsons",
+   "date_text": null,
+   "date": null,
+   "amount": 10.05,
+   "items": [
+    {
+     "name": "HURIX HERB INHALER",
+     "amount": 5.26,
+     "discount": 0.0,
+     "category": "Health"
+    },
+    {
+     "name": "STREPSILS COOL 6'S",
+     "amount": 6.41,
+     "discount": 1.61,
+     "category": "Health"
+    },
+    {
+     "name": "WS BASKET TRACKING",
+     "amount": 0.0,
+     "discount": 0.0,
+     "category": null
+    }
+   ]
+  },
+  "seconds": 3.62,
+  "error": null
+ },
+ "R75": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Guardian Health And Beauty Sdn Bhd",
+   "date_text": null,
+   "date": null,
+   "amount": 9.9,
+   "items": [
+    {
+     "name": "SAFI MINYAK 150ML",
+     "amount": 11.65,
+     "discount": 1.75,
+     "category": "Health"
+    }
+   ]
+  },
+  "seconds": 3.48,
+  "error": null
+ },
+ "R76": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "AYAM GEPUK Pak Gendut",
+   "date_text": "04-12-2026",
+   "date": "2026-12-04",
+   "amount": 16.95,
+   "items": [
+    {
+     "name": "Set Crispy Ngam[(Random)/(Pedas)]",
+     "amount": 10.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Teh O .Ais",
+     "amount": 2.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Sirap .Ais",
+     "amount": 2.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 4.3,
+  "error": null
+ },
+ "R77": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "SERVAY EVERGREEN SDN BHD",
+   "date_text": "04/12/2026",
+   "date": "2026-12-04",
+   "amount": 25.35,
+   "items": [
+    {
+     "name": "CADBURY DAIRY MILK L",
+     "amount": 9.99,
+     "discount": 2.3,
+     "category": "Groceries"
+    },
+    {
+     "name": "VAN HOUTEN 52% COCOA",
+     "amount": 11.39,
+     "discount": 3.4,
+     "category": "Groceries"
+    },
+    {
+     "name": "VAN HOUTEN 52% COCOA",
+     "amount": 11.39,
+     "discount": 3.4,
+     "category": "Groceries"
+    },
+    {
+     "name": "100PLUS REGULAR 325M",
+     "amount": 1.69,
+     "discount": 0.0,
+     "category": "Groceries"
+    }
+   ]
+  },
+  "seconds": 6.91,
+  "error": null
+ },
+ "R78": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Guardian Health And Beauty Sdn Bhd",
+   "date_text": "29/11/2020",
+   "date": "2020-11-29",
+   "amount": 19.15,
+   "items": [
+    {
+     "name": "MNGD UV/SUN 100ML",
+     "amount": 31.9,
+     "discount": 12.76,
+     "category": "Health"
+    }
+   ]
+  },
+  "seconds": 3.27,
+  "error": null
+ },
+ "R79": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Watsons",
+   "date_text": "29112026",
+   "date": "2026-11-29",
+   "amount": 27.05,
+   "items": [
+    {
+     "name": "SG MAGIC AIO PWD F",
+     "amount": 11.94,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "AIKEN VITA-C BR MO",
+     "amount": 15.09,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "WS BASKET TRACKING",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Shopping"
+    }
+   ]
+  },
+  "seconds": 5.8,
+  "error": null
+ },
+ "R80": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Ayam Gepuk Pak Gendut",
+   "date_text": "01-12-2026",
+   "date": "2026-12-01",
+   "amount": 16.0,
+   "items": [
+    {
+     "name": "Set Ori Ngam[(Random)/(Pedas)]",
+     "amount": 12.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Sirap .Ais",
+     "amount": 2.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 6.05,
+  "error": null
+ },
+ "R81": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "8Eight Borneo Kitchen Sdn Bhd",
+   "date_text": "24/11/2026",
+   "date": "2026-11-24",
+   "amount": 52.5,
+   "items": [
+    {
+     "name": "Char Kuey Teow",
+     "amount": 14.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Chicken Thigh Rice",
+     "amount": 15.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "French Fries",
+     "amount": 6.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Honey Lemon Cold",
+     "amount": 7.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Bandung",
+     "amount": 6.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 3.52,
+  "error": null
+ },
+ "R82": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "McDonald's",
+   "date_text": "23/11/2026",
+   "date": "2026-11-23",
+   "amount": 20.1,
+   "items": [
+    {
+     "name": "1 HM CheeseBurger",
+     "amount": 10.94,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 S IceLemonTea",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 S Fries",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 Spongebob x One Piece",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 Small Cone",
+     "amount": 1.42,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 M&M Chicken Burger",
+     "amount": 6.59,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 S Fries",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "1 No Add-On",
+     "amount": 0.0,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 3.73,
+  "error": null
+ },
+ "R83": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "Ayam Gepuk Pak Gendut",
+   "date_text": "26-11-2026",
+   "date": "2026-11-26",
+   "amount": 27.95,
+   "items": [
+    {
+     "name": "Set Crispy Ngam[(Random)/(Pedas)]",
+     "amount": 21.98,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Teh O .Ais",
+     "amount": 2.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Sirap .Ais",
+     "amount": 2.99,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 5.2,
+  "error": null
+ },
+ "R84": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "SERVAY EVERGREEN SDN BHD",
+   "date_text": "22/11/2026",
+   "date": "2026-11-22",
+   "amount": 8.45,
+   "items": [
+    {
+     "name": "WHITE GARLIC",
+     "amount": 1.71,
+     "discount": 0.34,
+     "category": "Groceries"
+    },
+    {
+     "name": "PERIA/ BITTER GOURD",
+     "amount": 2.6,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "UDANG KERING",
+     "amount": 4.49,
+     "discount": 0,
+     "category": "Groceries"
+    }
+   ]
+  },
+  "seconds": 6.38,
+  "error": null
+ },
+ "R85": {
+  "data": {
+   "is_receipt": true,
+   "merchant": "MORE CAPITAL SDN BHD",
+   "date_text": "21/11/2026",
+   "date": "2026-11-21",
+   "amount": 78.2,
+   "items": [
+    {
+     "name": "Daia Pwd Detg Floral 2.1kg",
+     "amount": 16.5,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "Daia Softener CB/Red 1.6L",
+     "amount": 6.9,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "Fruitales BSC Refresh Gln 1L",
+     "amount": 10.9,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "Plastic",
+     "amount": 0.4,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Labour Paste Lime 350g+50g",
+     "amount": 2.9,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "LEE Chocolate Cream 20s",
+     "amount": 11.9,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Abrasive Paper CW-800-2C",
+     "amount": 1.0,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Abrasive Paper CW-1200-2C",
+     "amount": 1.0,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Clear Piping Bag 50# XS",
+     "amount": 1.5,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Plain Pop Up Tissue 1s",
+     "amount": 1.8,
+     "discount": 0,
+     "category": "Groceries"
+    },
+    {
+     "name": "Pipe Extractor",
+     "amount": 11.9,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Perm. Marker Pen #6824 Blk",
+     "amount": 1.6,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Perm. Marker Pen #6823 Red",
+     "amount": 1.6,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Cable Tie 8.6*450*25s Blk",
+     "amount": 5.3,
+     "discount": 0,
+     "category": "Shopping"
+    },
+    {
+     "name": "Amelia Kiddy Bean 70ml",
+     "amount": 1.4,
+     "discount": 0,
+     "category": "Food and Beverage"
+    },
+    {
+     "name": "Amelia Lemon Nilla 70ml",
+     "amount": 1.5,
+     "discount": 0,
+     "category": "Food and Beverage"
+    }
+   ]
+  },
+  "seconds": 5.71,
   "error": null
  }
 }

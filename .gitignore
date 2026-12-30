@@ -16,3 +16,4 @@ data/retrain_log.json
 data/model_backup/
 data/model_version.txt
 data/settings.json
+resit/
