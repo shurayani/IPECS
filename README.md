@@ -7,7 +7,7 @@ IPECS also tracks monthly budgets, produces spending reports, flags unusual spen
 > Final Year Project (FYP2), Bachelor of Computer Science (Data Science) with Honors, Universiti Malaysia Sabah.
 > Nurshurayani binti Samsudin (BI23110065)
 
-**Live version:** https://YOUR-APP.onrender.com (replace with your Render link). The free server sleeps after 15 minutes without visitors, so the first visit can take about a minute.
+**Live version:** https://ipecs.onrender.com. The free server sleeps after 15 minutes without visitors, so the first visit can take about a minute.
 
 ## Features
 
