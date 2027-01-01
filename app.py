@@ -91,6 +91,21 @@ def admin_watch():
                     unsafe_allow_html=True)
 
 
+@st.fragment(run_every=20)
+def sync_watch(uid):
+    """Runs by itself every 20 seconds while IPECS is open, so nobody has to press anything:
+    it notices when the connection comes back, sends waiting changes, fetches the changes made on the other
+    device (every minute) and refreshes the page when something new arrived or the online state changed."""
+    was_online = st.session_state.get("_online")
+    online = ui.online_status(max_age=15)
+    before = (st.session_state.get("last_sync_result") or {}).get("at")
+    ui.run_auto_sync(uid)
+    cloud_mode.push_now(uid)
+    res = st.session_state.get("last_sync_result") or {}
+    if (res.get("at") != before and res.get("pulled")) or (was_online is not None and was_online != online):
+        st.rerun()                                   # show the new data / the new Online-Offline state
+
+
 def mobile_home(user, hello, total, budget_total, pct, safe_today, all_tx, owed, owed_total, active_alerts, budget_left=0.0, days_left=1):
     """Home of the mobile version, laid out like a banking app: greeting, the month in one green card, four quick
     actions, what needs attention, the latest transactions."""
@@ -478,6 +493,7 @@ with (st.sidebar if user and not IS_MOBILE else st.container(key="nosidebar")):
         if user["role"] != "admin":
             ui.run_auto_sync(user["id"])
             cloud_mode.push_now(user["id"])          # cloud: save changes to Supabase immediately
+            sync_watch(user["id"])                   # keeps syncing in the background while the app is open
             sc = db.sync_counts(user["id"])
             if sc["pending"]:
                 sync_line = t("{p} change(s) waiting to sync", p=sc["pending"])

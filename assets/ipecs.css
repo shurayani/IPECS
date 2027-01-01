@@ -338,3 +338,9 @@ h1, h2, h3 { letter-spacing:-0.015em; }
 .pf-stats b { display:block; font-size:1.15rem; font-variant-numeric:tabular-nums; }
 .pf-stats span { font-size:0.72rem; color:var(--muted); }
 .kpi.sm .kpi-v { font-size:1.12rem; line-height:1.35; margin-top:0.35rem; white-space:nowrap; }
+
+/* phones: text boxes at 16px, otherwise the phone browser zooms in when a box is tapped (e.g. at login)
+   and the page stays zoomed in afterwards */
+@media (max-width: 900px) {
+  input, textarea, select, div[data-baseweb="select"] div, div[data-baseweb="input"] input { font-size: 16px !important; }
+}

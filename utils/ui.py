@@ -359,6 +359,10 @@ def view_switcher(key, options: dict, default):
     if current not in options:
         current = default
     widget_key = f"{key}_{st.session_state.get('lang', 'en')}"      # new labels = new widget, same choice
+    forced = st.session_state.pop(f"_view_force_{key}", None)       # set by goto_view() on the previous run
+    if forced in options:
+        current = forced
+        st.session_state[widget_key] = forced                       # allowed: the widget is not drawn yet
 
     def _changed():
         chosen = st.session_state.get(widget_key)
@@ -372,6 +376,13 @@ def view_switcher(key, options: dict, default):
                          key=widget_key, on_change=_changed, label_visibility="collapsed", **extra)
     st.session_state[store] = current
     return current
+
+
+def goto_view(key, section):
+    """Open another section of a view_switcher from code (e.g. Scan receipt -> Manual entry) and rerun.
+    The section buttons then show the new section too, and it stays chosen on the next click."""
+    st.session_state[f"_view_force_{key}"] = section
+    st.rerun()
 
 
 _DAYS_MS = ["Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu", "Ahad"]

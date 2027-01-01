@@ -591,12 +591,14 @@ def _same_shop(a, b):
     return ka == kb or ka in kb or kb in ka or SequenceMatcher(None, ka, kb).ratio() >= 0.85
 
 
-def find_duplicate_receipt(user_id, merchant, tx_date, amount, receipt_no=None, time_=None, image_sha256=None):
+def find_duplicate_receipt(user_id, merchant, tx_date, amount, receipt_no=None, time_=None, image_sha256=None,
+                           exclude_receipt_id=None):
     """A receipt that this user has already saved, or None.
     Same photo (same fingerprint) -> duplicate. Otherwise the shop, the date and the total must match, and then:
     both receipts have a receipt number -> duplicate only if the numbers are equal,
     else both have a printed time -> duplicate only if the times are equal,
-    else (nothing to tell them apart) -> duplicate. Two real purchases always differ in number or time."""
+    else (nothing to tell them apart) -> duplicate. Two real purchases always differ in number or time.
+    exclude_receipt_id: the receipt that is being read again with Gemini (it is not a duplicate of itself)."""
     from src.preprocessor import clean_receipt_no, clean_time
     receipt_no, time_ = clean_receipt_no(receipt_no), clean_time(time_)
     with get_conn() as c:
@@ -606,6 +608,8 @@ def find_duplicate_receipt(user_id, merchant, tx_date, amount, receipt_no=None, 
             FROM receipts r JOIN transactions t ON t.receipt_id=r.id AND t.is_deleted=0
             WHERE r.user_id=? AND r.is_deleted=0 GROUP BY r.id""", (user_id,)))
     for r in rows:
+        if exclude_receipt_id and r["id"] == exclude_receipt_id:
+            continue
         r_no, r_time, r_hash = _raw_fields(r["ocr_raw_text"])
         if image_sha256 and r_hash and image_sha256 == r_hash:
             return r

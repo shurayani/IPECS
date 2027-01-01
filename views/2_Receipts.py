@@ -116,6 +116,33 @@ def item_editor(key, items, total, default_label):
     return item_rows, list(groups.items()), ok
 
 
+def read_receipt(data, fname):
+    """Gemini reads the photo, then the category is decided (personal memory, merchant model, items).
+    Used by Scan receipt and by "Read with Gemini" on a receipt that was entered by hand while offline."""
+    mine = db.get_categories(uid)
+    # 1. Gemini reads the receipt  2. merchant model guesses the category  3. items decide it when available
+    names = [c["category_name"] for c in mine]
+    res = ocr_module.extract_receipt(data, categories=names)
+    # personal memory: the user's own earlier choices beat the general model (src/personal.py)
+    res["items"] = personal.apply_item_memory(uid, res.get("items"), names)
+    mem = personal.merchant_memory(uid, res["merchant"])
+    if mem:
+        cat_name, conf = mem["name"], 1.0
+        res["remembered_shop"] = mem
+        res["category_id"] = mem["id"]
+    else:
+        cat_name, conf = classifier.predict_with_confidence(res["merchant"])
+        res["category_id"] = db.category_uuid(cat_name)
+    res["confidence"] = conf
+    res["suggestion"] = preprocessor.suggest_split(res.get("items"), res["amount"], cat_name)
+    sug = res["suggestion"]
+    if sug:                                   # category decided from the ITEMS
+        name_to_id = {c["category_name"]: c["id"] for c in mine}
+        res["category_id"] = name_to_id.get(sug["rows"][0][0], res["category_id"])
+        res["confidence"] = 1.0
+    return {**res, "file_name": fname, "data": data, "uid": uuid.uuid4().hex[:8]}
+
+
 # ------------------------------------------------------------------------- OCR upload
 if _view == "ocr":
     online = ui.online_status()
@@ -141,29 +168,8 @@ if _view == "ocr":
             if st.button(t("Extract transaction details"), type="primary"):
                 with st.spinner(t("Reading receipt...")):
                     try:
-                        mine = db.get_categories(uid)
-                        # 1. Gemini reads the receipt  2. merchant model guesses the category  3. items decide it when available
-                        names = [c["category_name"] for c in mine]
-                        res = ocr_module.extract_receipt(data, categories=names)
-                        # personal memory: the user's own earlier choices beat the general model (src/personal.py)
-                        res["items"] = personal.apply_item_memory(uid, res.get("items"), names)
-                        mem = personal.merchant_memory(uid, res["merchant"])
-                        if mem:
-                            cat_name, conf = mem["name"], 1.0
-                            res["remembered_shop"] = mem
-                            res["category_id"] = mem["id"]
-                        else:
-                            cat_name, conf = classifier.predict_with_confidence(res["merchant"])
-                            res["category_id"] = db.category_uuid(cat_name)
-                        res["confidence"] = conf
-                        res["suggestion"] = preprocessor.suggest_split(res.get("items"), res["amount"], cat_name)
-                        sug = res["suggestion"]
-                        if sug:                                   # category decided from the ITEMS
-                            name_to_id = {c["category_name"]: c["id"] for c in mine}
-                            res["category_id"] = name_to_id.get(sug["rows"][0][0], res["category_id"])
-                            res["confidence"] = 1.0
-                        st.session_state["ocr_result"] = {**res, "file_name": fname, "data": data,
-                                                          "uid": uuid.uuid4().hex[:8]}
+                        res = read_receipt(data, fname)
+                        st.session_state["ocr_result"] = res
                         st.session_state.pop("_scan_unavailable", None)   # this read worked: drop the old message
                     except ocr_module.NotAReceipt as e:
                         st.session_state.pop("ocr_result", None)
@@ -184,16 +190,17 @@ if _view == "ocr":
                 st.session_state["_manual_photo"] = {"name": getattr(img_file, "name", "camera.jpg") or "camera.jpg",
                                                      "data": img_file.getvalue()}
             st.session_state.pop("_scan_unavailable", None)
-            st.session_state["_view_rc_view"] = "manual"
-            for k in [k for k in st.session_state if k.startswith("rc_view_")]:
-                del st.session_state[k]               # let the section buttons show the new choice
-            st.rerun()
+            ui.goto_view("rc_view", "manual")
 
     res = st.session_state.get("ocr_result")
     if res:
         k = res.get("uid", "0")
         st.divider()
         st.success(f"{t('Extracted with')}: **Gemini AI** ({res['seconds']} s)")
+        again = res.get("replace_receipt")       # a receipt typed in by hand while offline, now read by Gemini
+        if again:
+            st.info(t("Gemini read the receipt you entered by hand. Check the details below. "
+                      "Confirm and save replaces what you typed, Discard keeps it."))
         n_rem = sum(1 for i in (res.get("items") or []) if i.get("remembered"))
         if res.get("remembered_shop") or n_rem:
             st.info(t("IPECS used your earlier choices: {shop}{items}",
@@ -233,7 +240,7 @@ if _view == "ocr":
         # DUPLICATE CHECK: the same receipt (same photo, or same shop, date, total and receipt number or time)
         # cannot be saved twice. Checked with the values in the form, so editing a field is checked too.
         dup = db.find_duplicate_receipt(uid, merchant, tx_date, amount, res.get("receipt_no"), res.get("time"),
-                                        res.get("image_sha256"))
+                                        res.get("image_sha256"), exclude_receipt_id=again)
         if dup:
             st.error(t("This receipt is already saved ({m}, {d}, {a}). The same receipt cannot be saved twice.",
                        m=dup["merchant"], d=ui.local_date(date.fromisoformat(str(dup["date"])[:10])),
@@ -255,8 +262,14 @@ if _view == "ocr":
             elif ui.budget_gate(uid, [(cats[l], a) for l, a in (groups if use_items else
                                       (rows if rows is not None else [(cat_label, amount)]))], tx_date, "scan"):
                 # SAVE: image file -> receipt row -> one transaction per category (+ item rows) -> re-check anomalies
-                rel = receipt_manager.save_image(uid, res["file_name"], res["data"])
-                rid = db.add_receipt(uid, rel, res["file_name"], res["raw_text"], res["engine"])
+                if again:                        # read again: the typed transaction is replaced, the photo is kept
+                    for old_id in db.receipt_transaction_ids(again, uid):
+                        db.delete_transaction(old_id, uid)
+                    db.update_receipt(again, uid, ocr_raw_text=res["raw_text"], ocr_engine=res["engine"])
+                    rid = again
+                else:
+                    rel = receipt_manager.save_image(uid, res["file_name"], res["data"])
+                    rid = db.add_receipt(uid, rel, res["file_name"], res["raw_text"], res["engine"])
                 if use_items:
                     tx_ids = {}
                     for label, amt in groups:
@@ -274,7 +287,8 @@ if _view == "ocr":
                     msg = (t("{n} transactions saved.", n=len(parts)) if len(parts) > 1 else t("Transaction saved."))
                 analytics.detect_anomalies(uid)
                 st.session_state.pop("ocr_result", None)
-                st.session_state["flash_ocr"] = msg
+                st.session_state["flash_ocr"] = (t("Receipt updated with the details read by Gemini.") + " " + msg
+                                                 if again else msg)
                 st.rerun()
         if cancel:
             st.session_state.pop("ocr_result", None)
@@ -316,7 +330,8 @@ if _view == "manual":
                 sug_note = (t("Suggested from the shop name ({p:.0f}% sure).", p=conf * 100) +
                             (" " + t("Not sure: please check it.") if low_conf else ""))
     ck = f"man_c_{n}"
-    if st.session_state.get(f"{ck}_for") != merchant.strip().lower():   # new shop name -> preselect its suggestion
+    new_shop = st.session_state.get(f"{ck}_for") != merchant.strip().lower()
+    if new_shop:                                                  # new shop name -> preselect its suggestion
         st.session_state[f"{ck}_for"] = merchant.strip().lower()
         if sug_id:
             st.session_state[ck] = id_to_label[sug_id]
@@ -325,7 +340,11 @@ if _view == "manual":
         (st.warning if low_conf else st.caption)(sug_note)
     ui.new_category_box(uid, "rc")              # a missing category can be created here (also on mobile)
     go = st.button(t("Save transaction"), type="primary", key=f"man_save_{n}")
-    if go:
+    if go and new_shop and sug_id:
+        # the shop name was typed and Save pressed at once: show the suggestion first instead of saving it unseen
+        st.info(t("IPECS suggests {c} for this shop. Check the category, then press Save transaction again.",
+                  c=id_to_label[sug_id]))
+    elif go:
         if not merchant.strip() or amount <= 0:
             st.error(t("Merchant and a positive amount are required."))
         else:
@@ -377,6 +396,21 @@ if _view == "gallery":
                     st.caption(t("Image file not found on this device."))
                 if r["tx_count"] > 1:
                     st.caption(t("Saved as {n} transactions (one per category).", n=r["tx_count"]))
+                if r["ocr_engine"] == "manual" and img and r["tx_count"]:
+                    # entered by hand (e.g. offline): once online, Gemini can read the kept photo and check the details
+                    st.caption(t("Details typed by hand."))
+                    if st.button(t("Read with Gemini"), key=f"regem_{r['id']}", width="stretch",
+                                 icon=":material/document_scanner:", disabled=not ui.online_status()):
+                        with st.spinner(t("Reading receipt...")):
+                            try:
+                                res = read_receipt(img, r["original_filename"] or "receipt.jpg")
+                                res["replace_receipt"] = r["id"]
+                                st.session_state["ocr_result"] = res
+                                ui.goto_view("rc_view", "ocr")
+                            except (ocr_module.NotAReceipt, ocr_module.ScanUnavailable) as e:
+                                st.warning(t(str(e)))
+                            except Exception as e:
+                                st.error(f"{t('Extraction failed')}: {e}")
                 if r["tx_count"] and st.button(t("Edit details"), key=f"edit_{r['id']}", width="stretch",
                                                icon=":material/edit:"):
                     ids = db.receipt_transaction_ids(r["id"], uid)
