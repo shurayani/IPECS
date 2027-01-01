@@ -714,6 +714,13 @@ def update_transaction(tx_id, user_id, **fields):
                if k in ("merchant", "date", "amount", "category_id", "receipt_id", "z_score", "is_anomaly")}
     if "date" in allowed:
         allowed["date"] = str(allowed["date"])
+    if allowed and set(allowed) <= {"z_score", "is_anomaly"}:
+        # Z-scores are recalculated by every device from its own data, so this automatic update keeps
+        # updated_at and is not sent: otherwise it would look newer than a real edit made on the other device
+        with get_conn() as c:
+            sets = ", ".join(f"{k}=?" for k in allowed)
+            c.execute(f"UPDATE transactions SET {sets} WHERE id=?", list(allowed.values()) + [tx_id])
+        return
     with get_conn() as c:
         _update(c, "transactions", tx_id, allowed, user_id)
         if "category_id" in allowed:

@@ -50,7 +50,9 @@ def check_connection():
 
 
 def resolve(local: dict, remote: dict):
-    """Last-write-wins on updated_at. Returns (winner_row, 'local' | 'remote')."""
+    """Last-write-wins on updated_at, except that a deletion always wins. Returns (winner_row, 'local' | 'remote')."""
+    if int(local.get("is_deleted") or 0) != int(remote.get("is_deleted") or 0):
+        return (local, "local") if int(local.get("is_deleted") or 0) else (remote, "remote")
     # ISO timestamps with the same format compare correctly as text: '2026-10-05T10:00' > '2026-10-04T23:59'
     if (remote.get("updated_at") or "") > (local.get("updated_at") or ""):
         return remote, "remote"
