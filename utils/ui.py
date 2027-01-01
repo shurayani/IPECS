@@ -97,7 +97,7 @@ def logout(extra_keep=()):
 
 
 SYNC_PUSH_EVERY = 20       # seconds: send new changes to Supabase at most this often
-SYNC_FULL_EVERY = 300      # seconds: also fetch changes made on other devices (e.g. the phone) this often
+SYNC_FULL_EVERY = 60       # seconds: also fetch changes made on other devices (e.g. the phone) this often
 
 
 def run_auto_sync(user_id, force=False):
@@ -106,9 +106,14 @@ def run_auto_sync(user_id, force=False):
     other devices are fetched every SYNC_FULL_EVERY seconds, whenever the laptop is online. Offline, changes
     wait (pending) and go out by themselves when the connection is back. Never raises."""
     from src import sync_manager
-    if not sync_manager.is_configured() or not online_status():
+    if not sync_manager.is_configured():
+        return
+    if not online_status():
+        st.session_state["_was_offline"] = True            # remember it: sync everything as soon as it is back
         return
     now_ = time.time()
+    if st.session_state.pop("_was_offline", False):
+        force = True                                       # the connection just came back: full sync now
     try:
         if force or not st.session_state.get("_auto_synced") or \
                 now_ - st.session_state.get("_last_full_sync", 0) > SYNC_FULL_EVERY:

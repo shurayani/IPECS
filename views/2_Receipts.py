@@ -180,6 +180,9 @@ if _view == "ocr":
     if st.session_state.get("_scan_unavailable"):
         st.warning(t(st.session_state["_scan_unavailable"]))
         if st.button(t("Use manual entry")):
+            if img_file is not None:                  # keep the photo: it is saved with the manual entry
+                st.session_state["_manual_photo"] = {"name": getattr(img_file, "name", "camera.jpg") or "camera.jpg",
+                                                     "data": img_file.getvalue()}
             st.session_state.pop("_scan_unavailable", None)
             st.session_state["_view_rc_view"] = "manual"
             for k in [k for k in st.session_state if k.startswith("rc_view_")]:
@@ -286,6 +289,14 @@ if _view == "manual":
     if st.session_state.get("manual_flash"):
         text, low = st.session_state.pop("manual_flash")
         st.success(text)
+    photo = st.session_state.get("_manual_photo")
+    if photo:                                     # photo kept from Scan receipt (e.g. offline): saved with this entry
+        pc1, pc2 = st.columns([1, 3], vertical_alignment="center")
+        pc1.image(photo["data"], width=120)
+        pc2.caption(t("This receipt photo will be saved with the transaction. Type the details from the receipt."))
+        if pc2.button(t("Remove photo"), key=f"man_rm_photo_{n}"):
+            st.session_state.pop("_manual_photo", None)
+            st.rerun()
     merchant = st.text_input(t("Merchant"), key=f"man_m_{n}", placeholder=t("e.g. Tealive, Petronas, Mydin"))
     c1, c2 = st.columns(2)
     tx_date = c1.date_input(t("Date"), value=date.today(), key=f"man_d_{n}")
@@ -323,7 +334,21 @@ if _view == "manual":
                 st.stop()                                 # first press over budget: warning shown, nothing saved
             # predicted_category_id = what IPECS suggested; if the user changed it, that is a correction the
             # Admin Panel counts and retraining learns from
-            db.add_transaction(uid, merchant, tx_date, amount, cid, is_manual=True, predicted_category_id=sug_id)
+            rid = None
+            if photo:
+                import hashlib
+                sha = hashlib.sha256(photo["data"]).hexdigest()
+                dup = db.find_duplicate_receipt(uid, merchant, tx_date, amount, image_sha256=sha)
+                if dup:
+                    st.error(t("This receipt is already saved ({m}, {d}, {a}). The same receipt cannot be saved twice.",
+                               m=dup["merchant"], d=ui.local_date(date.fromisoformat(str(dup["date"])[:10])),
+                               a=ui.money(dup["total"])))
+                    st.stop()
+                rel = receipt_manager.save_image(uid, photo["name"], photo["data"])
+                rid = db.add_receipt(uid, rel, photo["name"], str({"image_sha256": sha, "entered": "manual"}), "manual")
+            db.add_transaction(uid, merchant, tx_date, amount, cid, is_manual=True, predicted_category_id=sug_id,
+                               receipt_id=rid)
+            st.session_state.pop("_manual_photo", None)
             text = f"{t('Transaction saved.')} {t('Category')}: {id_to_label[cid]}"
             analytics.detect_anomalies(uid)
             st.session_state["manual_flash"] = (text, low_conf)

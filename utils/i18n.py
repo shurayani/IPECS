@@ -462,6 +462,8 @@ MS.update({
     "Receipt number: {n} · Time: {tm}": "Nombor resit: {n} · Masa: {tm}",
     "This receipt is already saved. It was not saved again.": "Resit ini sudah disimpan. Ia tidak disimpan sekali lagi.",
     "Edit details": "Edit butiran",
+    "This receipt photo will be saved with the transaction. Type the details from the receipt.": "Foto resit ini akan disimpan bersama transaksi. Taip butiran daripada resit.",
+    "Remove photo": "Buang foto",
     "{n} item(s) categorized like last time.": "{n} barang dikategorikan seperti kali lepas.",
     "Same as last time": "Sama seperti kali lepas",
     "Accounts from the mobile version": "Akaun dari versi mudah alih",
