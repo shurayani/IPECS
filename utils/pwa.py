@@ -95,6 +95,6 @@ def install_box():
         "ios_steps": t("In Safari, tap the Share button (the square with an arrow), then choose 'Add to Home Screen' and tap 'Add'."),
         "menu_steps": t("Open the browser menu (the three dots) and choose 'Install app' or 'Add to Home screen'."),
         "http_steps": t("This link is not secure (http://), so the phone can only add a shortcut: open the browser menu (the three dots) and choose 'Add to Home screen'. For the full app, open the https:// link shown by start_phone.py --tunnel."),
-        "cancelled": t("Installation was cancelled. You can press the button again."),
+        "cancelled": t("Installation was canceled. You can press the button again."),
     }
     _component(routes=routes, dark=_is_dark(), s=strings, key="pwa_install", default=None)

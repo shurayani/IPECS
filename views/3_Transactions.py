@@ -25,6 +25,8 @@ if not IS_MOBILE:                      # on the phone Scan is the round button a
         st.page_link("views/2_Receipts.py", label=t("Scan a receipt"), icon=":material/photo_camera:")
         if st.button(t("Add expense"), type="primary", icon=":material/add:", key="open_add"):
             ui.go_manual_entry()
+if st.session_state.get("_open_tx"):                       # "Edit details" on a saved receipt opens it here
+    tx_detail.open_details(uid, st.session_state.pop("_open_tx"))
 if st.session_state.get("tx_flash"):                       # message from the last save / delete
     st.success(st.session_state.pop("tx_flash"))
 ui.budget_banner(uid)

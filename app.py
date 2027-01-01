@@ -492,7 +492,7 @@ with (st.sidebar if user and not IS_MOBILE else st.container(key="nosidebar")):
                     unsafe_allow_html=True)
         if user["role"] != "admin" and not cloud_mode.enabled() and online:
             if st.button(t("Sync now"), key="side_sync", type="tertiary", icon=":material/sync:"):
-                with st.spinner(t("Synchronising...")):
+                with st.spinner(t("Synchronizing...")):
                     ui.run_auto_sync(user["id"], force=True)
                 st.rerun()
         if user["role"] == "admin":

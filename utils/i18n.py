@@ -146,9 +146,9 @@ MS = {
     "Generate AI insights": "Jana pandangan AI", "Asking Gemini...": "Bertanya Gemini...", "AI insights are unavailable right now.": "Pandangan AI tidak tersedia sekarang.",
     # ---- sync
     "Connection": "Sambungan", "Last sync": "Segerak terakhir", "Pending changes": "Perubahan belum selesai", "Conflicts": "Konflik",
-    "Supabase is not configured. IPECS works fully offline; add SUPABASE_URL and SUPABASE_KEY to .env to enable synchronisation.":
+    "Supabase is not configured. IPECS works fully offline; add SUPABASE_URL and SUPABASE_KEY to .env to enable synchronization.":
         "Supabase belum dikonfigurasi. IPECS berfungsi sepenuhnya luar talian; tambah SUPABASE_URL dan SUPABASE_KEY dalam .env untuk mengaktifkan penyegerakan.",
-    "Sync Now": "Segerak Sekarang", "Synchronising...": "Menyegerak...", "Conflicts and the version kept": "Konflik dan versi yang dikekalkan",
+    "Sync Now": "Segerak Sekarang", "Synchronizing...": "Menyegerak...", "Conflicts and the version kept": "Konflik dan versi yang dikekalkan",
     "No conflicts.": "Tiada konflik.", "Kept version": "Versi dikekalkan", "Local time": "Masa tempatan", "Remote time": "Masa jauh",
     "local": "tempatan", "remote": "jauh", "Record sync status": "Status penyegerakan rekod", "No records tracked yet.": "Belum ada rekod dijejak.",
     "Operation": "Operasi", "Local change": "Perubahan tempatan", "Synced at": "Disegerakkan pada",
@@ -246,7 +246,7 @@ MS.update({
 MS.update({
     "Next-month forecasts per category are computed offline with Prophet from your last 12 months (at least {n} complete months per category; the current month is not counted).":
         "Ramalan bulan depan bagi setiap kategori dikira secara luar talian dengan Prophet daripada 12 bulan terakhir anda (sekurang-kurangnya {n} bulan lengkap setiap kategori; bulan semasa tidak dikira).",
-    "{n} item(s) could not be categorised because the name is unreadable or only a code. They use the shop's category - please check them.":
+    "{n} item(s) could not be categorized because the name is unreadable or only a code. They use the shop's category - please check them.":
         "{n} barang tidak dapat dikategorikan kerana nama tidak dapat dibaca atau hanya kod. Ia guna kategori kedai - sila semak.",
 })
 
@@ -299,7 +299,7 @@ MS.update({
         "Buka menu pelayar (tiga titik) dan pilih 'Pasang aplikasi' atau 'Tambah ke skrin Utama'.",
     "This link is not secure (http://), so the phone can only add a shortcut: open the browser menu (the three dots) and choose 'Add to Home screen'. For the full app, open the https:// link shown by start_phone.py --tunnel.":
         "Pautan ini tidak selamat (http://), jadi telefon hanya boleh menambah pintasan: buka menu pelayar (tiga titik) dan pilih 'Tambah ke skrin Utama'. Untuk aplikasi penuh, buka pautan https:// yang dipaparkan oleh start_phone.py --tunnel.",
-    "Installation was cancelled. You can press the button again.":
+    "Installation was canceled. You can press the button again.":
         "Pemasangan dibatalkan. Anda boleh tekan butang sekali lagi.",
 })
 
@@ -457,7 +457,12 @@ MS.update({
 MS.update({
     "IPECS used your earlier choices: {shop}{items}": "IPECS menggunakan pilihan anda sebelum ini: {shop}{items}",
     "this shop was {c} {n} time(s) before. ": "kedai ini dimasukkan ke {c} sebanyak {n} kali sebelum ini. ",
-    "{n} item(s) categorised like last time.": "{n} barang dikategorikan seperti kali lepas.",
+    "This receipt is already saved ({m}, {d}, {a}). The same receipt cannot be saved twice.": "Resit ini sudah disimpan ({m}, {d}, {a}). Resit yang sama tidak boleh disimpan dua kali.",
+    "If this is a different purchase, check that the shop, date and total match the receipt.": "Jika ini pembelian yang lain, semak sama ada kedai, tarikh dan jumlah sepadan dengan resit.",
+    "Receipt number: {n} · Time: {tm}": "Nombor resit: {n} · Masa: {tm}",
+    "This receipt is already saved. It was not saved again.": "Resit ini sudah disimpan. Ia tidak disimpan sekali lagi.",
+    "Edit details": "Edit butiran",
+    "{n} item(s) categorized like last time.": "{n} barang dikategorikan seperti kali lepas.",
     "Same as last time": "Sama seperti kali lepas",
     "Accounts from the mobile version": "Akaun dari versi mudah alih",
     "Users who registered on the mobile (hosted) version are stored in Supabase. Copy them and their records to this laptop so they appear here.":

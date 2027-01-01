@@ -14,7 +14,7 @@ actions = ui.page_header(t("Sync status"), t("Your data is kept on this laptop a
 with actions:
     with st.container(horizontal=True, horizontal_alignment="right"):
         if st.button(t("Sync now"), type="primary", icon=":material/sync:", disabled=not s["configured"], key="sync_go"):
-            with st.spinner(t("Synchronising...")):
+            with st.spinner(t("Synchronizing...")):
                 st.session_state["last_sync_result"] = sync_manager.sync_now(uid)
             st.rerun()
 
@@ -25,7 +25,7 @@ st.markdown(ui.kpis([
     (t("Conflicts"), s["conflict_count"], "", "")]), unsafe_allow_html=True)
 
 if not s["configured"]:
-    st.info(t("Supabase is not configured. IPECS works fully offline; add SUPABASE_URL and SUPABASE_KEY to .env to enable synchronisation."))
+    st.info(t("Supabase is not configured. IPECS works fully offline; add SUPABASE_URL and SUPABASE_KEY to .env to enable synchronization."))
 
 res = st.session_state.get("last_sync_result")
 if res:

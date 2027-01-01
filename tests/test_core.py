@@ -2,6 +2,7 @@
 Covers the logic the report evaluates: parsing, classifier, Z-score rule, budgets, reports, forecasts,
 offline change tracking and last-write-wins sync (against an in-memory fake Supabase)."""
 import json
+import os
 import sys
 import tempfile
 from datetime import date, timedelta
@@ -9,11 +10,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+# The tests never use the real settings. utils.config loads .env first, then its values are replaced here,
+# before src is imported, so the real admin password and Supabase project are ignored.
+from utils import config  # noqa: E402
+
+for _name, _value in {"ADMIN_PASSWORD": "admin123", "SUPABASE_URL": "", "SUPABASE_KEY": ""}.items():
+    os.environ[_name] = _value
+    setattr(config, _name, _value)
+
 from src import analytics, auth, classifier, db_manager as db, forecast, preprocessor, sync_manager  # noqa: E402
 
 
 def fresh_db():
     db.DB_PATH = Path(tempfile.mkdtemp()) / "test.db"
+    sync_manager.is_configured = lambda: False      # offline; the sync tests switch to FakeClient afterwards
+    sync_manager.get_client = lambda: None
     auth.init()
 
 
@@ -169,6 +180,32 @@ class FakeTable:
 class FakeClient:
     def __init__(self): self.store = {}
     def table(self, name): return FakeTable(self.store, name)
+
+
+def test_duplicate_receipt():
+    """The same receipt cannot be saved twice, but two real purchases with the same total can."""
+    fresh_db()
+    auth.register("dina", "dina@x.com", "secret1", "secret1")
+    uid = auth.login("dina", "secret1")[0]["id"]
+    food = db.category_uuid("Food and Beverage")
+    raw = str({"merchant": "SERVAY EVERGREEN SDN BHD", "receipt_no": "104H39022", "time": "21:24",
+               "image_sha256": "abc123"})
+    rid = db.add_receipt(uid, "receipts/x.jpg", "x.jpg", raw, "gemini")
+    db.add_transaction(uid, "SERVAY EVERGREEN SDN BHD", date(2026, 12, 4), 25.35, food, is_manual=False, receipt_id=rid)
+    # same receipt again (even with a misread shop name) -> duplicate
+    assert db.find_duplicate_receipt(uid, "SERVAH EVERGREEN SDN BHD", date(2026, 12, 4), 25.35, "104H39022", "21:24")
+    # the same photo uploaded again -> duplicate even if fields were edited
+    assert db.find_duplicate_receipt(uid, "Other shop", date(2026, 12, 5), 1.00, image_sha256="abc123")
+    # same shop, date and total but another receipt number or time -> a real second purchase
+    assert db.find_duplicate_receipt(uid, "SERVAY EVERGREEN", date(2026, 12, 4), 25.35, "104H39023", "21:24") is None
+    assert db.find_duplicate_receipt(uid, "SERVAY EVERGREEN", date(2026, 12, 4), 25.35, None, "21:40") is None
+    # another total -> not a duplicate
+    assert db.find_duplicate_receipt(uid, "SERVAY EVERGREEN", date(2026, 12, 4), 30.00, "104H39022") is None
+    # other users never see it
+    auth.register("eli", "eli@x.com", "secret1", "secret1")
+    other = auth.login("eli", "secret1")[0]["id"]
+    assert db.find_duplicate_receipt(other, "SERVAY EVERGREEN", date(2026, 12, 4), 25.35, "104H39022") is None
+    assert preprocessor.clean_time("9.24 PM") == "21:24" and preprocessor.clean_receipt_no(" 104-H39 022 ") == "104H39022"
 
 
 def test_sync_lww():

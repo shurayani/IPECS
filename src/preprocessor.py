@@ -106,7 +106,28 @@ def validate_structured(data: dict) -> dict:
     merchant = (data.get("merchant") or "").strip() or None
     out = finalize({"merchant": merchant, "date": parsed_date, "amount": amount})
     out["date_text"] = date_text
+    out["receipt_no"] = clean_receipt_no(data.get("receipt_no"))
+    out["time"] = clean_time(data.get("time"))
     return out
+
+
+def clean_receipt_no(v):
+    """Receipt / invoice number as a comparable text: upper case, letters and digits only (None if empty)."""
+    s = re.sub(r"[^A-Za-z0-9]", "", str(v or "")).upper()
+    return s if s and s not in ("NULL", "NONE", "NA") else None
+
+
+def clean_time(v):
+    """Printed time as HH:MM (24-hour), or None. Accepts 21:24, 21:24:06, 9.24 PM, 09:24PM."""
+    m = re.search(r"(\d{1,2})[:.](\d{2})(?::\d{2})?\s*([AaPp][Mm])?", str(v or ""))
+    if not m:
+        return None
+    h, mi, ap = int(m.group(1)), int(m.group(2)), (m.group(3) or "").lower()
+    if ap == "pm" and h < 12:
+        h += 12
+    if ap == "am" and h == 12:
+        h = 0
+    return f"{h:02d}:{mi:02d}" if h < 24 and mi < 60 else None
 
 
 def finalize(f: dict) -> dict:

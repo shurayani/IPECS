@@ -64,7 +64,7 @@ def item_editor(key, items, total, default_label):
                     if i.get("discount") else "" for i in items]   # the user's own note (editable)
     unknown = sum(1 for i in items if not (i["category"] and ui.cat_label(i["category"]) in cats))
     if unknown:
-        st.warning(t("{n} item(s) could not be categorised because the name is unreadable or only a code. They use the shop's category - please check them.", n=unknown))
+        st.warning(t("{n} item(s) could not be categorized because the name is unreadable or only a code. They use the shop's category - please check them.", n=unknown))
     edited = st.data_editor(
         base, num_rows="dynamic", hide_index=True, width="stretch", key=f"{key}_items",
         column_config={
@@ -196,7 +196,7 @@ if _view == "ocr":
             st.info(t("IPECS used your earlier choices: {shop}{items}",
                       shop=(t("this shop was {c} {n} time(s) before. ", c=ui.cat_label(res["remembered_shop"]["name"]),
                               n=res["remembered_shop"]["times"]) if res.get("remembered_shop") else ""),
-                      items=(t("{n} item(s) categorised like last time.", n=n_rem) if n_rem else "")))
+                      items=(t("{n} item(s) categorized like last time.", n=n_rem) if n_rem else "")))
         if res.get("note"):
             st.info(res["note"])
         if not res.get("complete"):
@@ -227,12 +227,25 @@ if _view == "ocr":
         else:
             cat_label = st.selectbox(t("Category"), labels, index=_category_index(res["category_id"]), key=f"cf_c_{k}")
         ui.new_category_box(uid, "rc")          # a missing category can be created here (also on mobile)
+        # DUPLICATE CHECK: the same receipt (same photo, or same shop, date, total and receipt number or time)
+        # cannot be saved twice. Checked with the values in the form, so editing a field is checked too.
+        dup = db.find_duplicate_receipt(uid, merchant, tx_date, amount, res.get("receipt_no"), res.get("time"),
+                                        res.get("image_sha256"))
+        if dup:
+            st.error(t("This receipt is already saved ({m}, {d}, {a}). The same receipt cannot be saved twice.",
+                       m=dup["merchant"], d=ui.local_date(date.fromisoformat(str(dup["date"])[:10])),
+                       a=ui.money(dup["total"])))
+            st.caption(t("If this is a different purchase, check that the shop, date and total match the receipt."))
+        elif res.get("receipt_no") or res.get("time"):
+            st.caption(t("Receipt number: {n} · Time: {tm}", n=res.get("receipt_no") or "-", tm=res.get("time") or "-"))
         c3, c4 = st.columns(2)
-        save = c3.button(t("Confirm and save"), type="primary", key=f"cf_save_{k}")
+        save = c3.button(t("Confirm and save"), type="primary", key=f"cf_save_{k}", disabled=bool(dup))
         cancel = c4.button(t("Discard"), key=f"cf_cancel_{k}")
 
         if save:
-            if not merchant.strip() or amount <= 0:
+            if dup:
+                st.error(t("This receipt is already saved. It was not saved again."))
+            elif not merchant.strip() or amount <= 0:
                 st.error(t("Merchant and a positive amount are required."))
             elif use_items and not items_ok:
                 st.error(t("Please fix the items so they add up to the receipt total."))
@@ -339,6 +352,14 @@ if _view == "gallery":
                     st.caption(t("Image file not found on this device."))
                 if r["tx_count"] > 1:
                     st.caption(t("Saved as {n} transactions (one per category).", n=r["tx_count"]))
+                if r["tx_count"] and st.button(t("Edit details"), key=f"edit_{r['id']}", width="stretch",
+                                               icon=":material/edit:"):
+                    ids = db.receipt_transaction_ids(r["id"], uid)
+                    if ids:                          # opens Transactions -> History with this transaction's details
+                        st.session_state["_open_tx"] = ids[0]
+                        st.session_state["_view_tx_view"] = "history"
+                        st.session_state[f"tx_view_{st.session_state.get('lang', 'en')}"] = "history"
+                        st.switch_page("views/3_Transactions.py")
                 with st.popover(t("Replace or delete"), width="stretch"):
                     new_img = st.file_uploader(t("New image"), type=["jpg", "jpeg", "png"], key=f"rep_{r['id']}")
                     if new_img and st.button(t("Replace image"), key=f"repbtn_{r['id']}"):

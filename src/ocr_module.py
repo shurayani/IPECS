@@ -8,6 +8,7 @@ Receipt scanning needs an internet connection. When Gemini cannot be used (offli
 invalid answer) the user is told why and asked to use the Manual Data Form instead - IPECS keeps working offline
 for everything else (manual entry, budgets, reports, alerts, forecasts).
 """
+import hashlib
 import socket
 import time
 
@@ -84,6 +85,8 @@ def extract_receipt(image_bytes: bytes, categories=None) -> dict:
         raise NotAReceipt("Nothing could be read from this photo. Please take a clear, well-lit photo of the whole receipt.")
 
     fields = preprocessor.validate_structured(data)
+    data["image_sha256"] = hashlib.sha256(image_bytes).hexdigest()   # same photo uploaded twice -> same fingerprint
+    fields["image_sha256"] = data["image_sha256"]
     fields.update(engine="gemini", raw_text=str(data), seconds=round(time.time() - t0, 2), note="",
                   items=item_classifier.classify_items(
                       preprocessor.validate_items(data.get("items"), categories or []), categories))

@@ -12,7 +12,8 @@ import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
-from utils.config import (ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_USERNAME, DB_PATH)
+from utils import config as _config
+from utils.config import (ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_USERNAME, DB_PATH)  # noqa: F401
 
 SYSTEM_CATEGORIES = ["Food and Beverage", "Groceries", "Transport", "Utilities",
                      "Education", "Health", "Entertainment", "Shopping"]
@@ -211,7 +212,7 @@ def _create_schema(c, hash_password=None):
             ts = now()
             c.execute("INSERT INTO users (id, username, email, password, role, is_active, created_at, updated_at)"
                       " VALUES (?,?,?,?,?,1,?,?)",
-                      (ADMIN_ID, ADMIN_USERNAME, ADMIN_EMAIL, hash_password(ADMIN_PASSWORD), "admin", ts, ts))
+                      (ADMIN_ID, ADMIN_USERNAME, ADMIN_EMAIL, hash_password(_config.ADMIN_PASSWORD), "admin", ts, ts))
     c.commit()
 
 
@@ -557,6 +558,78 @@ def get_receipts(user_id):
                    MIN(t.merchant) AS tx_merchant
             FROM receipts r LEFT JOIN transactions t ON t.receipt_id=r.id AND t.is_deleted=0
             WHERE r.user_id=? AND r.is_deleted=0 GROUP BY r.id ORDER BY r.upload_date DESC""", (user_id,)))
+
+
+def _raw_fields(raw):
+    """Read receipt_no, time and image_sha256 back from RECEIPTS.ocr_raw_text (the Gemini answer)."""
+    import ast
+    try:
+        d = ast.literal_eval(raw) if raw else {}
+    except (ValueError, SyntaxError):
+        try:
+            d = json.loads(raw)
+        except (ValueError, TypeError):
+            d = {}
+    if not isinstance(d, dict):
+        d = {}
+    from src.preprocessor import clean_receipt_no, clean_time
+    return clean_receipt_no(d.get("receipt_no")), clean_time(d.get("time")), d.get("image_sha256")
+
+
+def _shop_key(name):
+    import re
+    s = re.sub(r"\(.*?\)", " ", str(name or "").lower())
+    s = re.sub(r"\b(sdn|bhd|berhad|enterprise|trading|marketing)\b", " ", s)
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _same_shop(a, b):
+    from difflib import SequenceMatcher
+    ka, kb = _shop_key(a), _shop_key(b)
+    if not ka or not kb:
+        return False
+    return ka == kb or ka in kb or kb in ka or SequenceMatcher(None, ka, kb).ratio() >= 0.85
+
+
+def find_duplicate_receipt(user_id, merchant, tx_date, amount, receipt_no=None, time_=None, image_sha256=None):
+    """A receipt that this user has already saved, or None.
+    Same photo (same fingerprint) -> duplicate. Otherwise the shop, the date and the total must match, and then:
+    both receipts have a receipt number -> duplicate only if the numbers are equal,
+    else both have a printed time -> duplicate only if the times are equal,
+    else (nothing to tell them apart) -> duplicate. Two real purchases always differ in number or time."""
+    from src.preprocessor import clean_receipt_no, clean_time
+    receipt_no, time_ = clean_receipt_no(receipt_no), clean_time(time_)
+    with get_conn() as c:
+        rows = _rows(c.execute("""
+            SELECT r.id, r.upload_date, r.ocr_raw_text, MIN(t.merchant) AS merchant, MIN(t.date) AS date,
+                   COALESCE(SUM(t.amount), 0) AS total
+            FROM receipts r JOIN transactions t ON t.receipt_id=r.id AND t.is_deleted=0
+            WHERE r.user_id=? AND r.is_deleted=0 GROUP BY r.id""", (user_id,)))
+    for r in rows:
+        r_no, r_time, r_hash = _raw_fields(r["ocr_raw_text"])
+        if image_sha256 and r_hash and image_sha256 == r_hash:
+            return r
+        if str(r["date"]) != str(tx_date) or abs(float(r["total"]) - float(amount)) > 0.01 \
+                or not _same_shop(r["merchant"], merchant):
+            continue
+        if receipt_no and r_no:
+            if receipt_no == r_no:
+                return r
+            continue
+        if time_ and r_time:
+            if time_ == r_time:
+                return r
+            continue
+        return r
+    return None
+
+
+def receipt_transaction_ids(receipt_id, user_id):
+    """Transactions created from one receipt (to open them from Saved receipts)."""
+    with get_conn() as c:
+        return [r["id"] for r in _rows(c.execute(
+            "SELECT id FROM transactions WHERE receipt_id=? AND user_id=? AND is_deleted=0 ORDER BY amount DESC",
+            (receipt_id, user_id)))]
 
 
 def get_receipt(receipt_id):

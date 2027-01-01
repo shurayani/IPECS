@@ -5,7 +5,7 @@ this device's database otherwise. Only the columns a number needs are read: date
 alerts, category ids for suggestion accuracy. The admin never receives amounts, dates of purchases or usernames
 next to records.
 
-The one exception is retraining (training_examples): it needs the TEXT that was categorised (shop name or item
+The one exception is retraining (training_examples): it needs the TEXT that was categorized (shop name or item
 name) and the category the user chose - without the user, the amount or the date."""
 from collections import Counter
 from datetime import date, timedelta
